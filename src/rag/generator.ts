@@ -2,7 +2,7 @@ import fetch from 'node-fetch';
 import { Chunk } from './chunker';
 import '../utils/env';
 const DEEPSEEK_URL = 'https://api.deepseek.com/chat/completions';
-const MODEL = 'deepseek-chat';
+const MODEL = 'deepseek-flash';
 export interface RAGResponse { answer: string; sources: Chunk[]; }
 export async function generateAnswer(query: string, chunks: Chunk[]): Promise<RAGResponse> {
   const context = chunks.map((chunk, i) => `[${i + 1}] ${chunk.source}:\n${chunk.content}`).join('\n\n');
