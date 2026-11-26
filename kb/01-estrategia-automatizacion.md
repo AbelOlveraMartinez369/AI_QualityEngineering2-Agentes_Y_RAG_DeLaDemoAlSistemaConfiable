@@ -12,3 +12,8 @@ Establecer los lineamientos para la automatización de pruebas en PetClinic.
 - Playwright para pruebas de interfaz
 - Postman para pruebas de API
 - Allure para reportes
+
+## Ambientes
+- DEV: http://localhost:8080
+- QA: http://qa.petclinic.local
+- PROD: http://petclinic.example.com

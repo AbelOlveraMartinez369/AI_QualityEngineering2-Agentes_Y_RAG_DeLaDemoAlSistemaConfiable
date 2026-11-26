@@ -1,0 +1,80 @@
+AI QUALITY ENGINEERING 2-AGENTES Y RAG: DE LA DEMO AL SISTEMA CONFIABLE
+
+
+REQUISITOS
+Haber completado el Curso 1 (Módulos 1-6) o saber: Promptfoo con llm-rubric, juez calibrado, Quality Gate en GitHub Actions, red teaming básico, Opik.
+Mac con Apple Silicon (M3 Pro recomendado) o Linux. Windows con WSL2 es posible pero fuera de soporte.
+Node.js 22.22 o superior, Git instalado.
+Una API key de DeepSeek con saldo (la misma del Curso 1).
+NO necesitas Opik encendido para este módulo.
+NO necesitas Docker para este módulo.
+
+
+QUÉ CONSTRUIMOS
+
+✅ Ollama instalado con modelo de embeddings (`nomic-embed-text`)
+✅ Repo `AI_QualityEngineering2-Agentes_Y_RAG_DeLaDemoAlSistemaConfiable` en disco interno
+✅ Base de conocimiento (KB) de PetClinic: 30 documentos en Markdown
+✅ Chunking: dividir documentos en fragmentos de tamaño controlado
+✅ Embeddings: convertir cada chunk en un vector numérico
+✅ Almacén vectorial en memoria (JSON + similitud coseno)
+✅ Retrieval: encontrar los chunks más relevantes para una pregunta
+✅ Generación: responder con citas usando DeepSeek
+✅ CLI `npm run ask` para probar el RAG desde terminal
+✅ Primer smoke test manual
+
+ARCHIVOS QUE VAMOS A CREAR
+
+~/Development/AI_QualityEngineering2-Agentes_Y_RAG_DeLaDemoAlSistemaConfiable/
+├── kb/                                    (30 documentos Markdown)
+│   ├── 01-estrategia-automatizacion.md
+│   ├── 02-api-endpoints.md
+│   ├── 03-entornos-datos.md
+│   ├── 04-politicas-calidad.md
+│   └── ... (hasta 30)
+├── src/
+│   ├── rag/
+│   │   ├── chunker.ts                     (divide documentos en chunks)
+│   │   ├── embedder.ts                    (genera embeddings con Ollama)
+│   │   ├── vectorStore.ts                 (almacén vectorial en memoria)
+│   │   ├── retriever.ts                   (busca chunks relevantes)
+│   │   └── generator.ts                   (responde con DeepSeek + citas)
+│   └── utils/
+│       └── env.ts                         (carga API key de DeepSeek)
+├── datasets/                              (vacía, se llena en Módulo 2)
+├── scripts/
+│   ├── ask.ts                             (CLI npm run ask)
+│   └── test-chunker.ts                    (prueba del chunker)
+├── package.json
+├── tsconfig.json
+├── .env
+├── .env.example
+├── .gitignore
+└── README.md
+
+
+Pregunta del usuario
+       ↓
+   [Retrieval] → Busca chunks relevantes en la KB
+       ↓
+   [Generación] → Responde con DeepSeek usando los chunks
+       ↓
+Respuesta con citas
+
+Entorno: Ollama, embeddings, repo nuevo y la KB
+
+
+
+
+PASO 13: Generar los documentos 05 al 30
+
+for i in {5..30}; do num=$(printf "%02d" $i); cat > kb/${num}-documento-${i}.md << EOF
+# Documento ${i} - PetClinic
+
+Contenido de prueba numero ${i} del sistema PetClinic.
+
+## Referencias
+- Ver documento 01 para estrategia.
+- Ver documento 04 para politicas de calidad.
+EOF
+done
