@@ -1,14 +1,7 @@
 # Documento 23 - PetClinic
 
-Este es el documento número 23 de la base de conocimiento del curso.
-
-## Sección 1
-Contenido relevante para pruebas de PetClinic y aseguramiento de calidad.
-
-## Sección 2
-Más información sobre el sistema, flujos de trabajo y políticas internas.
+Contenido de prueba numero 23 del sistema PetClinic.
 
 ## Referencias
-- Ver documento 01 para estrategia de automatización.
-- Ver documento 02 para documentación de API.
-- Ver documento 04 para políticas de calidad y severidad de bugs.
+- Ver documento 01 para estrategia.
+- Ver documento 04 para politicas de calidad.
