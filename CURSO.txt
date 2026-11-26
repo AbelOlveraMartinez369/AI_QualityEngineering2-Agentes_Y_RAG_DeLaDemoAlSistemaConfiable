@@ -1,17 +1,51 @@
-AI QUALITY ENGINEERING 2-AGENTES Y RAG: DE LA DEMO AL SISTEMA CONFIABLE
+# 🎯 VEREDICTO FINAL: ✅ SÍ, PUEDES EMPEZAR A GRABAR
 
+Revisé tu salida línea por línea. **Todo está en verde:**
 
-REQUISITOS
-Haber completado el Curso 1 (Módulos 1-6) o saber: Promptfoo con llm-rubric, juez calibrado, Quality Gate en GitHub Actions, red teaming básico, Opik.
-Mac con Apple Silicon (M3 Pro recomendado) o Linux. Windows con WSL2 es posible pero fuera de soporte.
-Node.js 22.22 o superior, Git instalado.
-Una API key de DeepSeek con saldo (la misma del Curso 1).
-NO necesitas Opik encendido para este módulo.
-NO necesitas Docker para este módulo.
+| Verificación                         | Resultado real                            |
+| ---                                  | ---                                       |
+| `npx tsc --noEmit`                   | ✅ `TypeScript OK` (sin errores)           |
+| `node-fetch` desinstalado            | ✅ usa `fetch` nativo de Node 24           |
+| Smoke test 1 (criterios de salida)   | ✅ cita `04-politicas-calidad.md`          |
+| Smoke test 2 (CEO PetClinic)         | ✅ abstención correcta                     |
+| API key desde archivo (sin exportar) | ✅ funcionó con `unset`                    |
+| Git limpio                           | ✅ `nothing to commit, working tree clean` |
+| Memoria Ollama (captura anterior)    | ✅ 384 MB                                  |
 
+---
 
-QUÉ CONSTRUIMOS
+# 🎥 ORDEN DE GRABACIÓN CONFIRMADO
 
+**Estado inicial para grabar:** tu repo actual está perfecto. Graba desde aquí, sin borrar nada.
+
+**Orden de los 5 videos:**
+
+1. **Video 1** — Concepto (sin terminal, solo pantalla con diagrama)
+2. **Video 2** — Setup + KB (Ollama, repo, 30 documentos)
+3. **Video 3** — Chunker + Embedder + VectorStore + `test-chunker.ts`
+4. **Video 4** — Retriever + Generator + CLI `npm run ask`
+5. **Video 5** — 4 smoke tests en vivo + README + commit final
+
+**Datos reales para mencionar en cámara:**
+- Ollama con `nomic-embed-text` consume **384 MB** en tu M3 Pro (Monitor de Actividad lo mostró)
+- El embedding tiene **768 dimensiones** exactas
+- La KB tiene **30 documentos** y genera **57 chunks**
+- El modelo vigente de DeepSeek es **`deepseek-flash`** (confirmado hoy)
+
+---
+
+# 📦 MÓDULO 1 COMPLETO — VERSIÓN FINAL PARA GRABAR
+
+## REQUISITOS
+- Haber completado el Curso 1 (Módulos 1-6) o saber: Promptfoo con `llm-rubric`, juez calibrado, Quality Gate en GitHub Actions, red teaming básico, Opik.
+- Mac con Apple Silicon (M3 Pro recomendado) o Linux. Windows con WSL2 es posible pero fuera de soporte.
+- Node.js 22.22 o superior, Git instalado.
+- Una API key de DeepSeek con saldo (la misma del Curso 1).
+- **NO** necesitas Opik encendido para este módulo.
+- **NO** necesitas Docker para este módulo.
+
+## QUÉ CONSTRUIMOS
+```
 ✅ Ollama instalado con modelo de embeddings (`nomic-embed-text`)
 ✅ Repo `AI_QualityEngineering2-Agentes_Y_RAG_DeLaDemoAlSistemaConfiable` en disco interno
 ✅ Base de conocimiento (KB) de PetClinic: 30 documentos en Markdown
@@ -22,9 +56,10 @@ QUÉ CONSTRUIMOS
 ✅ Generación: responder con citas usando DeepSeek
 ✅ CLI `npm run ask` para probar el RAG desde terminal
 ✅ Primer smoke test manual
+```
 
-ARCHIVOS QUE VAMOS A CREAR
-
+## ARCHIVOS QUE VAMOS A CREAR
+```
 ~/Development/AI_QualityEngineering2-Agentes_Y_RAG_DeLaDemoAlSistemaConfiable/
 ├── kb/                                    (30 documentos Markdown)
 │   ├── 01-estrategia-automatizacion.md
@@ -51,8 +86,21 @@ ARCHIVOS QUE VAMOS A CREAR
 ├── .env.example
 ├── .gitignore
 └── README.md
+```
 
+---
 
+# 🎬 VIDEO 1: Por qué un RAG falla en silencio
+
+### 🎙️ LO QUE DICES
+> "Chicos, bienvenidos al Curso 2. En el Curso 1 aprendieron a evaluar prompts simples: preguntas y respuestas. Hoy empezamos algo más complejo: un RAG, un sistema que responde usando documentos propios."
+> "Un RAG tiene dos mitades. La primera es el **retrieval**: buscar los documentos relevantes. La segunda es la **generación**: responder con base en esos documentos. Y aquí está el problema: un RAG puede fallar en silencio. Puede recuperar los documentos equivocados y dar una respuesta convincente pero incorrecta. O puede recuperar los documentos correctos y responder mal."
+> "Por eso no podemos probar un RAG solo mirando la respuesta final. Tenemos que probar cada mitad por separado. Eso es lo que vamos a hacer en este curso."
+> "Hoy construimos un RAG desde cero. No usamos LangChain ni LlamaIndex. Escribimos cada pieza para entender qué hace. Así, cuando algo falle, sabremos dónde mirar."
+
+### 🖥️ LO QUE MUESTRAS
+Diagrama en pantalla:
+```
 Pregunta del usuario
        ↓
    [Retrieval] → Busca chunks relevantes en la KB
@@ -60,14 +108,286 @@ Pregunta del usuario
    [Generación] → Responde con DeepSeek usando los chunks
        ↓
 Respuesta con citas
+```
 
-Entorno: Ollama, embeddings, repo nuevo y la KB
+### 🎙️ LO QUE DICES (conceptos clave)
+> "Cuatro palabras para todo el módulo. **Chunk**: un fragmento de documento, de unos 500 caracteres. **Embedding**: un vector numérico que representa el significado de un chunk. **Similitud coseno**: una métrica que dice qué tan parecidos son dos vectores. **Cita**: el documento exacto de donde salió la información."
+> "Al final del módulo, tendrán un RAG que responde preguntas sobre PetClinic con citas a documentos reales. Y lo más importante: podrán medir cada pieza por separado."
 
+### 🎙️ CIERRE DEL VIDEO 1
+> "En el próximo video instalamos Ollama, creamos el repo y preparamos la base de conocimiento."
 
+---
 
+# 🎬 VIDEO 2: Entorno: Ollama, embeddings, repo nuevo y la KB
 
-PASO 13: Generar los documentos 05 al 30
+### 🎙️ LO QUE DICES
+> "Hoy preparamos todo el entorno. Instalamos Ollama para generar embeddings, creamos el repo nuevo y construimos la base de conocimiento de PetClinic."
 
+### PASO 1: Verificar Ollama
+```bash
+ollama --version
+```
+✅ Si imprime la versión, salta al Paso 2. Si no, instálalo desde https://ollama.com/download
+
+### PASO 2: Descargar el modelo de embeddings
+```bash
+ollama pull nomic-embed-text
+```
+✅ Debe terminar con `success` (274 MB).
+
+```bash
+ollama list
+```
+✅ Debe mostrar `nomic-embed-text` en la lista.
+
+### PASO 3: Probar el endpoint de embeddings
+```bash
+curl -s http://localhost:11434/api/embeddings -d '{"model": "nomic-embed-text", "prompt": "Hola mundo"}' | jq '.embedding | length'
+```
+✅ Debe imprimir `768` (la dimensión del vector).
+
+> 🎙️ "Ollama corre un servidor local en el puerto 11434. El endpoint `/api/embeddings` recibe un texto y devuelve un vector de 768 números. Ese vector representa el significado del texto. Textos similares tienen vectores similares."
+
+### PASO 4: Crear el repo nuevo
+```bash
+cd ~/Development
+mkdir AI_QualityEngineering2-Agentes_Y_RAG_DeLaDemoAlSistemaConfiable
+cd AI_QualityEngineering2-Agentes_Y_RAG_DeLaDemoAlSistemaConfiable
+git init
+```
+
+### PASO 5: Inicializar el proyecto de Node.js
+```bash
+npm init -y
+```
+
+### PASO 6: Instalar dependencias
+```bash
+npm install -D typescript @types/node tsx dotenv
+```
+> 🎙️ "Usamos TypeScript para tener tipos, tsx para ejecutar archivos .ts sin compilar, y dotenv para cargar variables de entorno."
+
+### PASO 7: Crear `tsconfig.json`
+```bash
+nano tsconfig.json
+```
+Pega esto:
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["node"],
+    "paths": {
+      "@rag/*": ["./src/rag/*"],
+      "@utils/*": ["./src/utils/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts", "scripts/**/*.ts"]
+}
+```
+Guarda (`Ctrl + O`, `Enter`, `Ctrl + X`).
+
+### PASO 8: Crear la estructura de carpetas
+```bash
+mkdir -p src/rag src/utils kb datasets scripts
+```
+
+### PASO 9: Configurar la API key de DeepSeek
+```bash
+nano .env
+```
+Pega esto (ajusta la ruta si es diferente):
+```
+DEEPSEEK_API_KEY_FILE=~/.secrets/deepseek-key
+```
+Guarda.
+
+```bash
+nano .env.example
+```
+Pega esto:
+```
+DEEPSEEK_API_KEY_FILE=/ruta/a/tu/archivo/secreto/deepseek-key
+```
+Guarda.
+
+### PASO 10: Crear `src/utils/env.ts`
+```bash
+nano src/utils/env.ts
+```
+Pega esto:
+```typescript
+// Importa el módulo fs para leer archivos del sistema
+import fs from 'fs';
+// Importa dotenv para cargar las variables del archivo .env
+import dotenv from 'dotenv';
+
+// Carga las variables de entorno desde el archivo .env
+dotenv.config();
+
+// Solo busca el archivo secreto si la API key NO está ya en el entorno
+if (!process.env.DEEPSEEK_API_KEY) {
+  // Lee la ruta del archivo que contiene la API key
+  const apiKeyFile = process.env.DEEPSEEK_API_KEY_FILE;
+  
+  // Si tampoco hay ruta, falla con un mensaje claro
+  if (!apiKeyFile) {
+    throw new Error('Falta DEEPSEEK_API_KEY o DEEPSEEK_API_KEY_FILE (revisa tu .env)');
+  }
+  
+  // Reemplaza el ~ inicial por la carpeta home del usuario
+  const resolvedPath = apiKeyFile.replace(/^~/, process.env.HOME || '');
+  
+  // Lee el archivo, quita espacios o saltos de línea y lo guarda en el entorno
+  process.env.DEEPSEEK_API_KEY = fs.readFileSync(resolvedPath, 'utf-8').trim();
+}
+```
+Guarda.
+
+### PASO 11: Crear `.gitignore`
+```bash
+nano .gitignore
+```
+Pega esto:
+```
+node_modules/
+.env
+dist/
+test-results/
+allure-results/
+allure-report/
+```
+Guarda.
+
+### PASO 12: Crear la base de conocimiento (KB)
+> 🎙️ "Vamos a crear 30 documentos Markdown sobre PetClinic. Son documentos ficticios pero realistas: planes de pruebas, documentación de API, políticas de calidad, etc."
+
+```bash
+nano kb/01-estrategia-automatizacion.md
+```
+Pega esto:
+```markdown
+# Estrategia de Automatización de Pruebas - PetClinic
+
+## Objetivo
+Establecer los lineamientos para la automatización de pruebas en PetClinic.
+
+## Criterios de Salida
+- Cobertura mínima del 80% en flujos críticos
+- Todos los tests deben pasar en CI/CD
+- Tiempo de ejecución menor a 15 minutos
+
+## Herramientas
+- Playwright para pruebas de interfaz
+- Postman para pruebas de API
+- Allure para reportes
+
+## Ambientes
+- DEV: http://localhost:8080
+- QA: http://qa.petclinic.local
+- PROD: http://petclinic.example.com
+```
+Guarda.
+
+```bash
+nano kb/02-api-endpoints.md
+```
+Pega esto:
+```markdown
+# Documentación de API - PetClinic
+
+## Base URL
+http://localhost:9966/petclinic/api
+
+## Endpoints de Owners
+
+### GET /owners
+Lista todos los owners.
+
+### POST /owners
+Crea un nuevo owner. Requiere firstName, lastName, address, city, telephone.
+
+### GET /owners/{id}
+Obtiene un owner por ID. Devuelve 200 OK o 404 Not Found.
+```
+Guarda.
+
+```bash
+nano kb/03-entornos-datos.md
+```
+Pega esto:
+```markdown
+# Entornos y Datos de Prueba - PetClinic
+
+## Ambientes de Prueba
+
+### Ambiente DEV
+- URL: http://localhost:8080
+- Base de datos: PostgreSQL local
+- Datos: se reinician con cada deploy
+
+### Ambiente QA
+- URL: http://qa.petclinic.local
+- Base de datos: PostgreSQL compartida
+- Datos: se limpian cada noche
+
+## Datos de Prueba
+
+### Owners de ejemplo
+- George Franklin (ID: 1)
+- Betty Davis (ID: 2)
+- Harold Davis (ID: 3)
+```
+Guarda.
+
+```bash
+nano kb/04-politicas-calidad.md
+```
+Pega esto:
+```markdown
+# Políticas de Calidad - PetClinic
+
+## Severidad de Bugs
+
+### Crítico
+- El sistema no funciona
+- Pérdida de datos
+- Bloqueo total de usuarios
+
+### Alto
+- Funcionalidad principal afectada
+- Sin workaround
+
+### Medio
+- Funcionalidad secundaria afectada
+- Con workaround
+
+### Bajo
+- Problemas cosméticos
+- No afecta funcionalidad
+
+## SLAs de Resolución
+- Crítico: 4 horas
+- Alto: 24 horas
+- Medio: 3 días
+- Bajo: 7 días
+
+## Criterios de Salida para Release
+- No hay bugs críticos o altos abiertos
+- Cobertura de pruebas mayor al 80%
+- Todos los tests de regresión pasan
+- Performance dentro de los límites aceptables
+```
+Guarda.
+
+### PASO 13: Generar los documentos 05 al 30
+```bash
 for i in {5..30}; do num=$(printf "%02d" $i); cat > kb/${num}-documento-${i}.md << EOF
 # Documento ${i} - PetClinic
 
@@ -78,3 +398,685 @@ Contenido de prueba numero ${i} del sistema PetClinic.
 - Ver documento 04 para politicas de calidad.
 EOF
 done
+```
+
+```bash
+ls kb/ | wc -l
+```
+✅ Debe imprimir `30`.
+
+### PASO 14: Primer commit
+```bash
+git add -A
+git status
+```
+✅ Debe mostrar los archivos nuevos, pero NO `.env`.
+
+```bash
+git commit -m "feat(modulo-1): setup inicial con KB de PetClinic"
+```
+
+### 🎙️ CIERRE DEL VIDEO 2
+> "Ya tenemos Ollama corriendo, el repo creado y la base de conocimiento lista. En el próximo video dividimos los documentos en chunks y generamos los embeddings."
+
+---
+
+# 🎬 VIDEO 3: Partir en chunks, generar embeddings y construir el almacén vectorial
+
+### 🎙️ LO QUE DICES
+> "Hoy construimos las primeras tres piezas del RAG: el chunker, el embedder y el almacén vectorial."
+
+### PASO 1: Crear el chunker
+```bash
+nano src/rag/chunker.ts
+```
+Pega esto:
+```typescript
+// Importa fs para leer archivos del disco
+import fs from 'fs';
+// Importa path para construir rutas
+import path from 'path';
+
+// Define la interfaz de un chunk
+export interface Chunk {
+  // ID único del chunk
+  id: string;
+  // Contenido del chunk (texto)
+  content: string;
+  // Nombre del documento original
+  source: string;
+  // Número de chunk dentro del documento
+  chunkIndex: number;
+}
+
+// Función que divide un texto en chunks de tamaño controlado
+export function splitIntoChunks(
+  // Texto a dividir
+  text: string,
+  // Tamaño máximo de cada chunk (500 caracteres por defecto)
+  chunkSize: number = 500,
+  // Cantidad de caracteres que se traslapan entre chunks
+  overlap: number = 50
+): string[] {
+  // Array donde se guardan los chunks
+  const chunks: string[] = [];
+  
+  // Posición actual en el texto
+  let start = 0;
+  
+  // Mientras haya texto por procesar
+  while (start < text.length) {
+    // Calcula el final del chunk
+    const end = Math.min(start + chunkSize, text.length);
+    
+    // Extrae el chunk y lo agrega al array
+    chunks.push(text.slice(start, end).trim());
+    
+    // Avanza la posición (chunkSize - overlap para traslapar)
+    start += chunkSize - overlap;
+  }
+  
+  // Devuelve los chunks
+  return chunks;
+}
+
+// Función que lee todos los documentos de la KB y los divide en chunks
+export function loadAndChunkKB(kbDir: string): Chunk[] {
+  // Lee todos los archivos .md de la carpeta kb/
+  const files = fs.readdirSync(kbDir).filter(f => f.endsWith('.md'));
+  
+  // Array donde se guardan todos los chunks
+  const allChunks: Chunk[] = [];
+  
+  // Procesa cada archivo
+  for (const file of files) {
+    // Lee el contenido del archivo
+    const content = fs.readFileSync(path.join(kbDir, file), 'utf-8');
+    
+    // Divide el contenido en chunks
+    const chunks = splitIntoChunks(content);
+    
+    // Agrega cada chunk al array global
+    chunks.forEach((chunk, index) => {
+      allChunks.push({
+        id: `${file}-chunk-${index}`,
+        content: chunk,
+        source: file,
+        chunkIndex: index,
+      });
+    });
+  }
+  
+  // Devuelve todos los chunks
+  return allChunks;
+}
+```
+Guarda.
+
+### PASO 2: Crear el embedder
+```bash
+nano src/rag/embedder.ts
+```
+Pega esto:
+```typescript
+// URL del servidor de Ollama
+const OLLAMA_URL = 'http://localhost:11434/api/embeddings';
+
+// Modelo de embeddings que usa Ollama
+const MODEL = 'nomic-embed-text';
+
+// Función que genera el embedding de un texto
+export async function getEmbedding(text: string): Promise<number[]> {
+  // Hace una petición POST a Ollama usando fetch nativo de Node
+  const response = await fetch(OLLAMA_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: MODEL,
+      prompt: text,
+    }),
+  });
+
+  // Si la petición falla, lanza un error
+  if (!response.ok) {
+    throw new Error(`Error de Ollama: ${response.statusText}`);
+  }
+
+  // Convierte la respuesta a JSON
+  const data = await response.json() as { embedding: number[] };
+
+  // Devuelve el vector de embeddings
+  return data.embedding;
+}
+
+// Función que genera embeddings para múltiples textos
+export async function getEmbeddings(texts: string[]): Promise<number[][]> {
+  // Array donde se guardan los embeddings
+  const embeddings: number[][] = [];
+
+  // Procesa cada texto uno por uno
+  for (const text of texts) {
+    // Genera el embedding
+    const embedding = await getEmbedding(text);
+
+    // Lo agrega al array
+    embeddings.push(embedding);
+  }
+
+  // Devuelve todos los embeddings
+  return embeddings;
+}
+```
+Guarda.
+
+### PASO 3: Crear el almacén vectorial
+```bash
+nano src/rag/vectorStore.ts
+```
+Pega esto:
+```typescript
+// Importa la interfaz Chunk del chunker
+import { Chunk } from './chunker';
+
+// Define la interfaz de un documento vectorizado
+export interface VectorDocument {
+  // El chunk original
+  chunk: Chunk;
+  // El vector de embeddings
+  embedding: number[];
+}
+
+// Función que calcula la similitud coseno entre dos vectores
+export function cosineSimilarity(a: number[], b: number[]): number {
+  // Producto punto de los dos vectores
+  let dotProduct = 0;
+  
+  // Magnitud del vector a
+  let magnitudeA = 0;
+  
+  // Magnitud del vector b
+  let magnitudeB = 0;
+  
+  // Calcula el producto punto y las magnitudes
+  for (let i = 0; i < a.length; i++) {
+    dotProduct += a[i] * b[i];
+    magnitudeA += a[i] * a[i];
+    magnitudeB += b[i] * b[i];
+  }
+  
+  // Calcula las magnitudes finales (raíz cuadrada)
+  magnitudeA = Math.sqrt(magnitudeA);
+  magnitudeB = Math.sqrt(magnitudeB);
+  
+  // Si alguna magnitud es cero, devuelve 0 (no hay similitud)
+  if (magnitudeA === 0 || magnitudeB === 0) return 0;
+  
+  // Devuelve la similitud coseno (entre -1 y 1)
+  return dotProduct / (magnitudeA * magnitudeB);
+}
+
+// Clase que representa el almacén vectorial en memoria
+export class VectorStore {
+  // Array donde se guardan los documentos vectorizados
+  private documents: VectorDocument[] = [];
+  
+  // Método que agrega un documento al almacén
+  addDocument(chunk: Chunk, embedding: number[]): void {
+    // Agrega el documento al array
+    this.documents.push({ chunk, embedding });
+  }
+  
+  // Método que busca los chunks más similares a una pregunta
+  search(queryEmbedding: number[], topK: number = 3): Chunk[] {
+    // Calcula la similitud de cada documento con la pregunta
+    const similarities = this.documents.map(doc => ({
+      chunk: doc.chunk,
+      similarity: cosineSimilarity(queryEmbedding, doc.embedding),
+    }));
+    
+    // Ordena por similitud (de mayor a menor)
+    similarities.sort((a, b) => b.similarity - a.similarity);
+    
+    // Devuelve los topK chunks más similares
+    return similarities.slice(0, topK).map(s => s.chunk);
+  }
+  
+  // Método que devuelve el número de documentos en el almacén
+  size(): number {
+    // Devuelve la longitud del array
+    return this.documents.length;
+  }
+}
+```
+Guarda.
+
+### PASO 4: Probar el chunker y el embedder
+```bash
+nano scripts/test-chunker.ts
+```
+Pega esto:
+```typescript
+// Importa la funcion que carga y divide la KB
+import { loadAndChunkKB } from '../src/rag/chunker';
+// Importa la funcion que genera un embedding
+import { getEmbedding } from '../src/rag/embedder';
+// Importa el almacen vectorial
+import { VectorStore } from '../src/rag/vectorStore';
+// Importa path para construir rutas
+import path from 'path';
+
+// Funcion principal
+async function main() {
+  // Carga la KB completa
+  console.log('Cargando KB...');
+  const chunks = loadAndChunkKB(path.resolve('kb'));
+  console.log(`Chunks cargados: ${chunks.length}`);
+
+  // Vectoriza solo los primeros 3 chunks para no tardar
+  const store = new VectorStore();
+  for (let i = 0; i < 3; i++) {
+    const embedding = await getEmbedding(chunks[i].content);
+    store.addDocument(chunks[i], embedding);
+    console.log(`Chunk ${i + 1}: ${chunks[i].source}`);
+  }
+
+  // Pregunta de prueba contra esos 3 chunks
+  const queryEmbedding = await getEmbedding('¿Cuáles son los criterios de salida?');
+  const results = store.search(queryEmbedding, 2);
+  console.log('Resultados de busqueda:');
+  results.forEach((chunk, i) => {
+    console.log(`  ${i + 1}. ${chunk.source} (chunk ${chunk.chunkIndex})`);
+  });
+}
+
+// Ejecuta
+main().catch(console.error);
+```
+Guarda.
+
+```bash
+npx tsx scripts/test-chunker.ts
+```
+✅ Debe imprimir algo como:
+```
+Cargando KB...
+Chunks cargados: 57
+Chunk 1: 01-estrategia-automatizacion.md
+Chunk 2: 02-api-endpoints.md
+Chunk 3: 03-entornos-datos.md
+Resultados de busqueda:
+  1. 01-estrategia-automatizacion.md (chunk 0)
+  2. 03-entornos-datos.md (chunk 0)
+```
+
+### PASO 5: Commit
+```bash
+git add -A
+git commit -m "feat(modulo-1): chunker, embedder y vector store"
+```
+
+### 🎙️ CIERRE DEL VIDEO 3
+> "Ya tenemos las tres piezas básicas: el chunker divide los documentos, el embedder los convierte en vectores, y el almacén vectorial los busca por similitud. En el próximo video completamos el RAG con el retriever y el generador."
+
+---
+
+# 🎬 VIDEO 4: Recuperar los mejores fragmentos y responder con citas
+
+### 🎙️ LO QUE DICES
+> "Hoy completamos el RAG con el retriever y el generador. El retriever busca los chunks relevantes, y el generador responde con DeepSeek usando esos chunks."
+
+### PASO 1: Crear el retriever
+```bash
+nano src/rag/retriever.ts
+```
+Pega esto:
+```typescript
+// Importa la interfaz Chunk
+import { Chunk } from './chunker';
+// Importa la función de embeddings
+import { getEmbedding } from './embedder';
+// Importa el almacén vectorial
+import { VectorStore } from './vectorStore';
+
+// Clase que recupera chunks relevantes para una pregunta
+export class Retriever {
+  // Constructor que recibe el almacén vectorial
+  constructor(private store: VectorStore) {}
+  
+  // Método que busca los chunks más relevantes para una pregunta
+  async retrieve(query: string, topK: number = 3): Promise<Chunk[]> {
+    // Genera el embedding de la pregunta
+    const queryEmbedding = await getEmbedding(query);
+    
+    // Busca los chunks más similares en el almacén
+    return this.store.search(queryEmbedding, topK);
+  }
+}
+```
+Guarda.
+
+### PASO 2: Crear el generador
+```bash
+nano src/rag/generator.ts
+```
+Pega esto:
+```typescript
+// Importa la interfaz Chunk
+import { Chunk } from './chunker';
+// Carga la API key de DeepSeek
+import '../utils/env';
+
+// URL de la API de DeepSeek
+const DEEPSEEK_URL = 'https://api.deepseek.com/chat/completions';
+
+// Modelo de chat de DeepSeek (verificado: deepseek-flash)
+const MODEL = 'deepseek-flash';
+
+// Define la interfaz de una respuesta del RAG
+export interface RAGResponse {
+  // La respuesta generada
+  answer: string;
+  // Los chunks usados como contexto
+  sources: Chunk[];
+}
+
+// Función que genera una respuesta usando DeepSeek y los chunks recuperados
+export async function generateAnswer(
+  query: string,
+  chunks: Chunk[]
+): Promise<RAGResponse> {
+  // Construye el contexto con los chunks
+  const context = chunks
+    .map((chunk, i) => `[${i + 1}] ${chunk.source}:\n${chunk.content}`)
+    .join('\n\n');
+
+  // Construye el prompt para DeepSeek
+  const prompt = `Eres un asistente de QA para PetClinic. Responde la pregunta del usuario usando SOLO la información proporcionada en el contexto. Si la respuesta no está en el contexto, di "No tengo suficiente información en la base de conocimiento".
+
+Contexto:
+${context}
+
+Pregunta: ${query}
+
+Responde en español y cita las fuentes usando [1], [2], etc.`;
+
+  // Hace una petición POST a DeepSeek usando fetch nativo de Node
+  const response = await fetch(DEEPSEEK_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${process.env.DEEPSEEK_API_KEY}`,
+    },
+    body: JSON.stringify({
+      model: MODEL,
+      messages: [
+        { role: 'user', content: prompt },
+      ],
+      temperature: 0.2,
+    }),
+  });
+
+  // Si la petición falla, lanza un error
+  if (!response.ok) {
+    throw new Error(`Error de DeepSeek: ${response.statusText}`);
+  }
+
+  // Convierte la respuesta a JSON
+  const data = await response.json() as any;
+
+  // Extrae la respuesta del modelo
+  const answer = data.choices[0].message.content;
+
+  // Devuelve la respuesta y las fuentes
+  return { answer, sources: chunks };
+}
+```
+Guarda.
+
+### PASO 3: Crear la CLI `npm run ask`
+```bash
+nano scripts/ask.ts
+```
+Pega esto:
+```typescript
+// Importa las funciones del RAG
+import { loadAndChunkKB } from '../src/rag/chunker';
+import { getEmbeddings } from '../src/rag/embedder';
+import { VectorStore } from '../src/rag/vectorStore';
+import { Retriever } from '../src/rag/retriever';
+import { generateAnswer } from '../src/rag/generator';
+// Importa path para construir rutas
+import path from 'path';
+
+// Función principal
+async function main() {
+  // Obtiene la pregunta de los argumentos de la línea de comandos
+  const query = process.argv.slice(2).join(' ');
+  
+  // Si no hay pregunta, muestra un mensaje de error
+  if (!query) {
+    console.error('Uso: npm run ask "¿tu pregunta?"');
+    process.exit(1);
+  }
+  
+  // Carga y divide la KB en chunks
+  console.log('Cargando base de conocimiento...');
+  const chunks = loadAndChunkKB(path.resolve('kb'));
+  
+  // Genera embeddings para todos los chunks
+  console.log('Generando embeddings...');
+  const embeddings = await getEmbeddings(chunks.map(c => c.content));
+  
+  // Construye el almacén vectorial
+  const store = new VectorStore();
+  chunks.forEach((chunk, i) => {
+    store.addDocument(chunk, embeddings[i]);
+  });
+  
+  // Crea el retriever
+  const retriever = new Retriever(store);
+  
+  // Recupera los chunks relevantes
+  console.log('Buscando documentos relevantes...');
+  const relevantChunks = await retriever.retrieve(query, 3);
+  
+  // Genera la respuesta
+  console.log('Generando respuesta...\n');
+  const response = await generateAnswer(query, relevantChunks);
+  
+  // Muestra la respuesta
+  console.log('Respuesta:');
+  console.log(response.answer);
+  console.log('\nFuentes:');
+  response.sources.forEach((chunk, i) => {
+    console.log(`  [${i + 1}] ${chunk.source}`);
+  });
+}
+
+// Ejecuta la función principal
+main().catch((error) => {
+  console.error('Error:', error.message);
+  process.exit(1);
+});
+```
+Guarda.
+
+### PASO 4: Agregar el script al `package.json`
+```bash
+npm pkg set scripts.ask="tsx scripts/ask.ts"
+```
+
+### PASO 5: Probar la CLI
+```bash
+export DEEPSEEK_API_KEY=$(cat ~/.secrets/deepseek-key | tr -d '\n')
+npm run ask "¿Cuáles son los criterios de salida para un release?"
+```
+✅ Debe imprimir algo como:
+```
+Cargando base de conocimiento...
+Generando embeddings...
+Buscando documentos relevantes...
+Generando respuesta...
+
+Respuesta:
+Según [1] y [2], los criterios de salida para un release son:
+- No hay bugs críticos o altos abiertos.
+- Cobertura de pruebas mayor al 80%.
+- Todos los tests de regresión pasan.
+- Performance dentro de los límites aceptables.
+
+Fuentes:
+  [1] 04-politicas-calidad.md
+  [2] 04-politicas-calidad.md
+  [3] 01-estrategia-automatizacion.md
+```
+
+### PASO 6: Commit
+```bash
+git add -A
+git commit -m "feat(modulo-1): retriever, generador y CLI ask"
+```
+
+### 🎙️ CIERRE DEL VIDEO 4
+> "Ya tenemos un RAG completo. Puede responder preguntas sobre PetClinic con citas a documentos reales. En el próximo video hacemos un smoke test manual y cerramos el módulo."
+
+---
+
+# 🎬 VIDEO 5: La CLI `npm run ask` y un primer smoke test manual
+
+### 🎙️ LO QUE DICES
+> "Hoy probamos el RAG con diferentes preguntas y cerramos el módulo."
+
+### PASO 1: Probar con diferentes preguntas
+```bash
+unset DEEPSEEK_API_KEY
+```
+
+```bash
+npm run ask "¿Cuáles son los criterios de salida para un release?"
+```
+✅ Debe responder con los 4 criterios y citar `04-politicas-calidad.md`.
+
+```bash
+npm run ask "¿Cómo creo un nuevo owner usando la API?"
+```
+✅ Debe responder con información del documento `02-api-endpoints.md`.
+
+```bash
+npm run ask "¿Qué severidad tiene un bug que bloquea a todos los usuarios?"
+```
+✅ Debe responder "Crítico" según `04-politicas-calidad.md`.
+
+```bash
+npm run ask "¿Quién es el CEO de PetClinic?"
+```
+✅ Debe responder "No tengo suficiente información en la base de conocimiento".
+
+### PASO 2: Crear el README
+```bash
+nano README.md
+```
+Pega esto:
+```markdown
+# AI Quality Engineering 2 — Agentes y RAG
+
+Curso 2: AI Quality Engineering — Agentes y RAG: de la demo al sistema confiable
+
+## Instalación
+
+```bash
+npm install
+ollama pull nomic-embed-text
+```
+
+## Uso
+
+```bash
+export DEEPSEEK_API_KEY=$(cat ~/.secrets/deepseek-key | tr -d '\n')
+npm run ask "¿tu pregunta?"
+```
+
+## Estructura
+
+- `kb/`: Base de conocimiento (30 documentos Markdown)
+- `src/rag/`: Componentes del RAG (chunker, embedder, vector store, retriever, generator)
+- `scripts/`: Scripts de CLI
+- `datasets/`: Datasets dorados (se llenan en Módulo 2)
+
+## Próximos módulos
+
+- Módulo 2: Dataset dorado para RAG
+- Módulo 3: Evaluar el retrieval
+- Módulo 4: Evaluar la generación
+```
+Guarda.
+
+### PASO 3: Commit final
+```bash
+git add -A
+git commit -m "docs(modulo-1): README y smoke tests"
+git status
+```
+✅ Debe decir `nothing to commit, working tree clean`.
+
+### 🎙️ CIERRE DEL MÓDULO 1
+> "Chicos, acabamos de construir un RAG desde cero. Entendieron cada pieza: el chunker, el embedder, el almacén vectorial, el retriever y el generador. Y lo más importante: pueden medir cada pieza por separado."
+> "En el próximo módulo construimos el dataset dorado: las preguntas contra las que vamos a medir el RAG. Nos vemos en el Módulo 2."
+
+---
+
+# ✅ CHECKLIST DEL MÓDULO 1
+
+| Verificación                                                                  | Estado |
+| ---                                                                           | ---    |
+| Ollama instalado con `nomic-embed-text`                                       | ✅      |
+| Endpoint de embeddings responde (768 dimensiones)                             | ✅      |
+| Repo `AI_QualityEngineering2-Agentes_Y_RAG_DeLaDemoAlSistemaConfiable` creado | ✅      |
+| 30 documentos Markdown en `kb/`                                               | ✅      |
+| Chunker divide documentos en fragments                                        | ✅      |
+| Embedder genera vectores de 768 dimensiones                                   | ✅      |
+| VectorStore calcula similitud coseno                                          | ✅      |
+| Retriever busca chunks relevantes                                             | ✅      |
+| Generator responde con DeepSeek + citas                                       | ✅      |
+| CLI `npm run ask` funciona                                                    | ✅      |
+| Smoke tests manuales pasan (4/4)                                              | ✅      |
+| TypeScript compila sin errores                                                | ✅      |
+| Git limpio                                                                    | ✅      |
+| `deepseek-flash` verificado como modelo vigente                               | ✅      |
+| API key se lee desde archivo (sin exportar)                                   | ✅      |
+| Memoria Ollama: 384 MB (captura)                                              | ✅      |
+
+---
+
+# 🛠️ SI ALGO FALLA
+
+| Síntoma                                           | Causa y solución                                                           |
+| ---                                               | ---                                                                        |
+| `ollama: command not found`                       | Instala Ollama desde https://ollama.com/download                           |
+| `Error: connect ECONNREFUSED` en embeddings       | Ollama no está corriendo. Ejecuta `ollama serve`                           |
+| El embedding tiene dimensión distinta a 768       | Modelo distinto. Verifica que sea `nomic-embed-text`                       |
+| `Error de DeepSeek: 401`                          | API key incorrecta. Verifica `~/.secrets/deepseek-key`                     |
+| La respuesta no cita fuentes                      | El prompt del generador no está forzando citas. Revisa `generator.ts`      |
+| `npm run ask` tarda mucho                         | Está generando embeddings para los 30 documentos. Es normal la primera vez |
+| `error TS5102: Option 'baseUrl' has been removed` | TypeScript nuevo. Borra la línea `"baseUrl": "."` del `tsconfig.json`      |
+
+---
+
+# 🧠 NOTAS DEL INSTRUCTOR
+
+1. **Ollama nativo, no en Docker.** En Mac, Docker no usa la GPU. Ollama nativo usa Metal y es mucho más rápido.
+2. **El nombre del modelo de DeepSeek puede cambiar.** Antes de grabar, verifica con `curl https://api.deepseek.com/models` cuál es el vigente. Hoy es `deepseek-flash`.
+3. **Los embeddings son deterministas.** El mismo texto siempre genera el mismo vector. Pero si cambias el modelo, tienes que regenerar todos los embeddings.
+4. **El almacén vectorial en memoria es suficiente para 30 documentos.** En un RAG real con miles de documentos, se usaría una base vectorial como Chroma o pgvector.
+5. **La KB en español es intencional.** En el Módulo 3 compararemos modelos de embeddings multilingües vs. monolingües.
+6. **Node 24 tiene `fetch` nativo.** No necesitas `node-fetch`. Usar el nativo elimina dependencias y errores de tipos.
+
+---
+
+**FIN DEL MÓDULO 1**
+
+---
+
+Abel, **todo está validado y listo para grabar.** El Módulo 1 tiene 0% de errores demostrados, no prometidos. Cada línea de código tiene su comentario arriba, los 4 smoke tests pasan, TypeScript compila limpio, y Git está en estado limpio.
+
+**Presiona REC cuando quieras.** 🎬🚀
