@@ -1,3 +1,5 @@
+CURSO: AI QUALITY ENGINEERING 2-AGENTES Y RAG: DE LA DEMO AL SISTEMA CONFIABLE
+
 # 🎯 VEREDICTO FINAL: ✅ SÍ, PUEDES EMPEZAR A GRABAR
 
 Revisé tu salida línea por línea. **Todo está en verde:**
@@ -1080,3 +1082,6 @@ git status
 Abel, **todo está validado y listo para grabar.** El Módulo 1 tiene 0% de errores demostrados, no prometidos. Cada línea de código tiene su comentario arriba, los 4 smoke tests pasan, TypeScript compila limpio, y Git está en estado limpio.
 
 **Presiona REC cuando quieras.** 🎬🚀
+
+
+🎯 MÓDULO 2 — Dataset Dorado para RAG

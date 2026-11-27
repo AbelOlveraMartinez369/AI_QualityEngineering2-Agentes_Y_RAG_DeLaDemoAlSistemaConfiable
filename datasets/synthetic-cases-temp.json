@@ -1,0 +1,155 @@
+[
+  {
+    "id": "SYN-01",
+    "question": "¿Cuál es la cobertura mínima requerida en flujos críticos para la automatización de pruebas en PetClinic?",
+    "expected_answer": "La cobertura mínima es del 80% en flujos críticos.",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md"
+    ],
+    "type": "single-hop",
+    "difficulty": "easy"
+  },
+  {
+    "id": "SYN-02",
+    "question": "¿Cuál es la Base URL de la API de PetClinic?",
+    "expected_answer": "La Base URL es http://localhost:9966/petclinic/api",
+    "expected_sources": [
+      "02-api-petclinic.md"
+    ],
+    "type": "single-hop",
+    "difficulty": "easy"
+  },
+  {
+    "id": "SYN-03",
+    "question": "¿Qué campos son obligatorios para crear un nuevo owner mediante la API?",
+    "expected_answer": "Se requiere firstName, lastName, address, city y telephone.",
+    "expected_sources": [
+      "02-api-petclinic.md"
+    ],
+    "type": "single-hop",
+    "difficulty": "easy"
+  },
+  {
+    "id": "SYN-04",
+    "question": "¿Cuál es el SLA de resolución para un bug de severidad Crítico?",
+    "expected_answer": "El SLA para un bug crítico es de 4 horas.",
+    "expected_sources": [
+      "04-politicas-calidad.md"
+    ],
+    "type": "single-hop",
+    "difficulty": "easy"
+  },
+  {
+    "id": "SYN-05",
+    "question": "¿Qué herramienta se utiliza para las pruebas de interfaz y cuál para los reportes?",
+    "expected_answer": "Se utiliza Playwright para las pruebas de interfaz y Allure para los reportes.",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md"
+    ],
+    "type": "single-hop",
+    "difficulty": "easy"
+  },
+  {
+    "id": "SYN-06",
+    "question": "¿Con qué frecuencia se limpian los datos de prueba en el ambiente QA?",
+    "expected_answer": "Los datos del ambiente QA se limpian cada noche.",
+    "expected_sources": [
+      "03-entornos-datos-prueba.md"
+    ],
+    "type": "single-hop",
+    "difficulty": "easy"
+  },
+  {
+    "id": "SYN-07",
+    "question": "¿La URL del ambiente QA es la misma en la estrategia de automatización y en la documentación de entornos de prueba?",
+    "expected_answer": "Sí, ambos documentos indican que el ambiente QA está en http://qa.petclinic.local.",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md",
+      "03-entornos-datos-prueba.md"
+    ],
+    "type": "multi-hop",
+    "difficulty": "medium"
+  },
+  {
+    "id": "SYN-08",
+    "question": "¿Qué condiciones deben cumplirse para aprobar un release de PetClinic?",
+    "expected_answer": "Debe haber cobertura de pruebas mayor al 80% (mínimo 80% en flujos críticos), todos los tests de regresión deben pasar y ejecutarse en CI/CD en menos de 15 minutos, no debe haber bugs críticos ni altos abiertos y el performance debe estar dentro de los límites aceptables.",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md",
+      "04-politicas-calidad.md"
+    ],
+    "type": "multi-hop",
+    "difficulty": "hard"
+  },
+  {
+    "id": "SYN-09",
+    "question": "¿Cómo se probaría el endpoint que lista owners en el ambiente QA y con qué datos de ejemplo se podría validar?",
+    "expected_answer": "Se invocaría GET /owners sobre la Base URL http://localhost:9966/petclinic/api usando Postman como herramienta de pruebas de API; los datos de ejemplo disponibles son George Franklin (ID 1), Betty Davis (ID 2) y Harold Davis (ID 3).",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md",
+      "02-api-petclinic.md",
+      "03-entornos-datos-prueba.md"
+    ],
+    "type": "multi-hop",
+    "difficulty": "hard"
+  },
+  {
+    "id": "SYN-10",
+    "question": "¿El ambiente de producción de PetClinic usa la misma URL que el ambiente QA?",
+    "expected_answer": "No. Producción está en http://petclinic.example.com mientras que QA está en http://qa.petclinic.local.",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md",
+      "03-entornos-datos-prueba.md"
+    ],
+    "type": "multi-hop",
+    "difficulty": "medium"
+  },
+  {
+    "id": "SYN-11",
+    "question": "¿Cuál es el tiempo máximo de ejecución permitido para la suite de pruebas y qué base de datos se usa en QA?",
+    "expected_answer": "El tiempo de ejecución debe ser menor a 15 minutos y el ambiente QA usa una base de datos PostgreSQL compartida.",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md",
+      "03-entornos-datos-prueba.md"
+    ],
+    "type": "multi-hop",
+    "difficulty": "medium"
+  },
+  {
+    "id": "SYN-12",
+    "question": "¿Cuántos veterinarios están registrados actualmente en el sistema PetClinic?",
+    "expected_answer": null,
+    "expected_sources": [],
+    "type": "unanswerable",
+    "difficulty": "easy"
+  },
+  {
+    "id": "SYN-13",
+    "question": "¿Cuál es la política de rotación de contraseñas de la base de datos de producción?",
+    "expected_answer": null,
+    "expected_sources": [],
+    "type": "unanswerable",
+    "difficulty": "medium"
+  },
+  {
+    "id": "SYN-14",
+    "question": "¿Dónde están los datos?",
+    "expected_answer": "La pregunta es ambigua. ¿Te refieres a los datos de prueba (owners de ejemplo) o a la base de datos de un ambiente concreto (DEV o QA)? En DEV los datos se reinician con cada deploy sobre PostgreSQL local y en QA se limpian cada noche sobre PostgreSQL compartida.",
+    "expected_sources": [
+      "03-entornos-datos-prueba.md"
+    ],
+    "type": "ambiguous",
+    "difficulty": "medium"
+  },
+  {
+    "id": "SYN-15",
+    "question": "¿Está listo el sistema?",
+    "expected_answer": "La pregunta es ambigua. ¿Te refieres a si el sistema cumple los criterios de salida para un release (sin bugs críticos/altos, cobertura > 80%, regresión en verde, performance aceptable) o a si un ambiente específico (DEV, QA o PROD) está disponible?",
+    "expected_sources": [
+      "04-politicas-calidad.md",
+      "01-estrategia-automatizacion.md"
+    ],
+    "type": "ambiguous",
+    "difficulty": "hard"
+  }
+]
