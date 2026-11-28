@@ -20,9 +20,9 @@ export function splitIntoChunks(
   // Texto a dividir
   text: string,
   // Tamaño máximo de cada chunk (500 caracteres por defecto)
-  chunkSize: number = 500,
+  chunkSize: number = 1000,
   // Cantidad de caracteres que se traslapan entre chunks
-  overlap: number = 50
+  overlap: number = 100
 ): string[] {
   // Array donde se guardan los chunks
   const chunks: string[] = [];
