@@ -1,0 +1,559 @@
+[
+  {
+    "id": "SH-01",
+    "question": "¿Cuáles son los criterios de salida para un release?",
+    "expected_sources": [
+      "04-politicas-calidad.md"
+    ],
+    "retrieved_sources": [
+      "04-politicas-calidad.md",
+      "29-documento-29.md",
+      "28-documento-28.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 1
+  },
+  {
+    "id": "SH-02",
+    "question": "¿Qué severidad tiene un bug que bloquea a todos los usuarios?",
+    "expected_sources": [
+      "04-politicas-calidad.md"
+    ],
+    "retrieved_sources": [
+      "05-faq-qa.md",
+      "04-politicas-calidad.md",
+      "06-glosario-qa.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 0.5
+  },
+  {
+    "id": "SH-03",
+    "question": "¿Cuál es el SLA de resolución para un bug crítico?",
+    "expected_sources": [
+      "04-politicas-calidad.md"
+    ],
+    "retrieved_sources": [
+      "04-politicas-calidad.md",
+      "05-faq-qa.md",
+      "10-metricas-calidad.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 1
+  },
+  {
+    "id": "SH-04",
+    "question": "¿Qué herramientas se usan para pruebas de interfaz?",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md"
+    ],
+    "retrieved_sources": [
+      "03-entornos-datos.md",
+      "06-glosario-qa.md",
+      "01-estrategia-automatizacion.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 0.3333333333333333
+  },
+  {
+    "id": "SH-05",
+    "question": "¿Cuál es la URL del ambiente QA?",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md",
+      "08-entornos-detalle.md"
+    ],
+    "retrieved_sources": [
+      "03-entornos-datos.md",
+      "05-faq-qa.md",
+      "06-glosario-qa.md"
+    ],
+    "hit_at_k": 0,
+    "recall_at_k": 0,
+    "precision_at_k": 0,
+    "mrr": 0
+  },
+  {
+    "id": "SH-06",
+    "question": "¿Qué es un smoke test?",
+    "expected_sources": [
+      "06-glosario-qa.md"
+    ],
+    "retrieved_sources": [
+      "06-glosario-qa.md",
+      "10-metricas-calidad.md",
+      "05-faq-qa.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 1
+  },
+  {
+    "id": "SH-07",
+    "question": "¿Qué es el Page Object Model?",
+    "expected_sources": [
+      "06-glosario-qa.md"
+    ],
+    "retrieved_sources": [
+      "02-api-endpoints.md",
+      "08-documento-8.md",
+      "11-documento-11.md"
+    ],
+    "hit_at_k": 0,
+    "recall_at_k": 0,
+    "precision_at_k": 0,
+    "mrr": 0
+  },
+  {
+    "id": "SH-08",
+    "question": "¿Cuál es el endpoint para crear un owner?",
+    "expected_sources": [
+      "07-casos-uso-api.md"
+    ],
+    "retrieved_sources": [
+      "07-casos-uso-api.md",
+      "02-api-endpoints.md",
+      "03-entornos-datos.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 1
+  },
+  {
+    "id": "SH-09",
+    "question": "¿Qué código de respuesta devuelve la API si el owner no existe?",
+    "expected_sources": [
+      "07-casos-uso-api.md"
+    ],
+    "retrieved_sources": [
+      "02-api-endpoints.md",
+      "07-casos-uso-api.md",
+      "05-faq-qa.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 0.5
+  },
+  {
+    "id": "SH-10",
+    "question": "¿Cuánto tiempo tengo para resolver un bug crítico?",
+    "expected_sources": [
+      "05-faq-qa.md",
+      "04-politicas-calidad.md"
+    ],
+    "retrieved_sources": [
+      "04-politicas-calidad.md",
+      "05-faq-qa.md",
+      "10-metricas-calidad.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.6666666666666666,
+    "mrr": 1
+  },
+  {
+    "id": "SH-11",
+    "question": "¿Qué es un fixture en Playwright?",
+    "expected_sources": [
+      "06-glosario-qa.md"
+    ],
+    "retrieved_sources": [
+      "01-estrategia-automatizacion.md",
+      "06-glosario-qa.md",
+      "09-automatizacion-niveles.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 0.5
+  },
+  {
+    "id": "SH-12",
+    "question": "¿Cuál es el tiempo de ejecución objetivo para tests de UI?",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md",
+      "10-metricas-calidad.md"
+    ],
+    "retrieved_sources": [
+      "10-metricas-calidad.md",
+      "05-faq-qa.md",
+      "09-automatizacion-niveles.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 0.5,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 1
+  },
+  {
+    "id": "SH-13",
+    "question": "¿Qué es el escape rate?",
+    "expected_sources": [
+      "10-metricas-calidad.md"
+    ],
+    "retrieved_sources": [
+      "10-metricas-calidad.md",
+      "01-estrategia-automatizacion.md",
+      "05-faq-qa.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 1
+  },
+  {
+    "id": "SH-14",
+    "question": "¿Puedo usar datos de producción para pruebas?",
+    "expected_sources": [
+      "05-faq-qa.md"
+    ],
+    "retrieved_sources": [
+      "03-entornos-datos.md",
+      "01-estrategia-automatizacion.md",
+      "30-documento-30.md"
+    ],
+    "hit_at_k": 0,
+    "recall_at_k": 0,
+    "precision_at_k": 0,
+    "mrr": 0
+  },
+  {
+    "id": "SH-15",
+    "question": "¿Qué navegador es el default para pruebas UI?",
+    "expected_sources": [
+      "05-faq-qa.md"
+    ],
+    "retrieved_sources": [
+      "01-estrategia-automatizacion.md",
+      "03-entornos-datos.md",
+      "05-faq-qa.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 0.3333333333333333
+  },
+  {
+    "id": "SH-16",
+    "question": "¿Cuál es la cobertura mínima requerida en flujos críticos para la automatización de pruebas en PetClinic?",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md"
+    ],
+    "retrieved_sources": [
+      "01-estrategia-automatizacion.md",
+      "09-automatizacion-niveles.md",
+      "04-politicas-calidad.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 1
+  },
+  {
+    "id": "SH-17",
+    "question": "¿Cuál es la Base URL de la API de PetClinic?",
+    "expected_sources": [
+      "02-api-endpoints.md"
+    ],
+    "retrieved_sources": [
+      "02-api-endpoints.md",
+      "07-casos-uso-api.md",
+      "08-entornos-detalle.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 1
+  },
+  {
+    "id": "SH-18",
+    "question": "¿Qué campos son obligatorios para crear un nuevo owner mediante la API?",
+    "expected_sources": [
+      "02-api-endpoints.md"
+    ],
+    "retrieved_sources": [
+      "02-api-endpoints.md",
+      "07-casos-uso-api.md",
+      "03-entornos-datos.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 1
+  },
+  {
+    "id": "SH-19",
+    "question": "¿Con qué frecuencia se limpian los datos de prueba en el ambiente QA?",
+    "expected_sources": [
+      "03-entornos-datos.md"
+    ],
+    "retrieved_sources": [
+      "03-entornos-datos.md",
+      "06-glosario-qa.md",
+      "05-faq-qa.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 1
+  },
+  {
+    "id": "SH-20",
+    "question": "¿Qué herramienta se utiliza para las pruebas de interfaz y cuál para los reportes?",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md"
+    ],
+    "retrieved_sources": [
+      "01-estrategia-automatizacion.md",
+      "03-entornos-datos.md",
+      "06-glosario-qa.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 1
+  },
+  {
+    "id": "MH-01",
+    "question": "¿Qué herramientas uso para UI y cuál es el SLA de bugs críticos?",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md",
+      "04-politicas-calidad.md"
+    ],
+    "retrieved_sources": [
+      "04-politicas-calidad.md",
+      "05-faq-qa.md",
+      "10-metricas-calidad.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 0.5,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 1
+  },
+  {
+    "id": "MH-02",
+    "question": "¿Qué es un regression test y en qué nivel de la pirámide vive?",
+    "expected_sources": [
+      "06-glosario-qa.md",
+      "09-automatizacion-niveles.md"
+    ],
+    "retrieved_sources": [
+      "06-glosario-qa.md",
+      "09-automatizacion-niveles.md",
+      "01-estrategia-automatizacion.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.6666666666666666,
+    "mrr": 1
+  },
+  {
+    "id": "MH-03",
+    "question": "¿Cuál es la URL de QA y cuándo se limpian los datos?",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md",
+      "08-entornos-detalle.md"
+    ],
+    "retrieved_sources": [
+      "03-entornos-datos.md",
+      "05-faq-qa.md",
+      "06-glosario-qa.md"
+    ],
+    "hit_at_k": 0,
+    "recall_at_k": 0,
+    "precision_at_k": 0,
+    "mrr": 0
+  },
+  {
+    "id": "MH-04",
+    "question": "¿Qué es coverage y cuál es el objetivo mínimo?",
+    "expected_sources": [
+      "06-glosario-qa.md",
+      "04-politicas-calidad.md",
+      "10-metricas-calidad.md"
+    ],
+    "retrieved_sources": [
+      "10-metricas-calidad.md",
+      "06-glosario-qa.md",
+      "04-politicas-calidad.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 1,
+    "mrr": 1
+  },
+  {
+    "id": "MH-05",
+    "question": "¿Cómo reporto un bug y qué severidad le asigno si el sistema no funciona?",
+    "expected_sources": [
+      "05-faq-qa.md",
+      "04-politicas-calidad.md"
+    ],
+    "retrieved_sources": [
+      "05-faq-qa.md",
+      "04-politicas-calidad.md",
+      "10-metricas-calidad.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.6666666666666666,
+    "mrr": 1
+  },
+  {
+    "id": "MH-06",
+    "question": "¿Qué método HTTP uso para actualizar un owner y qué respuesta espero?",
+    "expected_sources": [
+      "07-casos-uso-api.md"
+    ],
+    "retrieved_sources": [
+      "07-casos-uso-api.md",
+      "02-api-endpoints.md",
+      "11-documento-11.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 1
+  },
+  {
+    "id": "MH-07",
+    "question": "¿Cuál es el flaky rate objetivo y qué hago si un test es flaky?",
+    "expected_sources": [
+      "10-metricas-calidad.md",
+      "05-faq-qa.md"
+    ],
+    "retrieved_sources": [
+      "10-metricas-calidad.md",
+      "05-faq-qa.md",
+      "06-glosario-qa.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.6666666666666666,
+    "mrr": 1
+  },
+  {
+    "id": "MH-08",
+    "question": "¿Qué es un healthcheck y en qué entorno se usa?",
+    "expected_sources": [
+      "06-glosario-qa.md",
+      "08-entornos-detalle.md"
+    ],
+    "retrieved_sources": [
+      "07-documento-7.md",
+      "11-documento-11.md",
+      "27-documento-27.md"
+    ],
+    "hit_at_k": 0,
+    "recall_at_k": 0,
+    "precision_at_k": 0,
+    "mrr": 0
+  },
+  {
+    "id": "MH-09",
+    "question": "¿Cuál es la diferencia entre el ambiente STAGING y PROD?",
+    "expected_sources": [
+      "08-entornos-detalle.md"
+    ],
+    "retrieved_sources": [
+      "08-entornos-detalle.md",
+      "01-estrategia-automatizacion.md",
+      "03-entornos-datos.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 1
+  },
+  {
+    "id": "MH-10",
+    "question": "¿Qué es la densidad de bugs y cuál es el objetivo?",
+    "expected_sources": [
+      "10-metricas-calidad.md"
+    ],
+    "retrieved_sources": [
+      "04-politicas-calidad.md",
+      "05-faq-qa.md",
+      "10-metricas-calidad.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 0.3333333333333333
+  },
+  {
+    "id": "MH-11",
+    "question": "¿La URL del ambiente QA es la misma en la estrategia de automatización y en la documentación de entornos de prueba?",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md",
+      "03-entornos-datos.md"
+    ],
+    "retrieved_sources": [
+      "03-entornos-datos.md",
+      "01-estrategia-automatizacion.md",
+      "06-glosario-qa.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.6666666666666666,
+    "mrr": 1
+  },
+  {
+    "id": "MH-12",
+    "question": "¿Qué condiciones deben cumplirse para aprobar un release de PetClinic?",
+    "expected_sources": [
+      "01-estrategia-automatizacion.md",
+      "04-politicas-calidad.md"
+    ],
+    "retrieved_sources": [
+      "29-documento-29.md",
+      "27-documento-27.md",
+      "07-documento-7.md"
+    ],
+    "hit_at_k": 0,
+    "recall_at_k": 0,
+    "precision_at_k": 0,
+    "mrr": 0
+  },
+  {
+    "id": "AM-01",
+    "question": "¿Cómo pruebo la API?",
+    "expected_sources": [
+      "07-casos-uso-api.md"
+    ],
+    "retrieved_sources": [
+      "02-api-endpoints.md",
+      "07-casos-uso-api.md",
+      "01-estrategia-automatizacion.md"
+    ],
+    "hit_at_k": 1,
+    "recall_at_k": 1,
+    "precision_at_k": 0.3333333333333333,
+    "mrr": 0.5
+  },
+  {
+    "id": "AM-02",
+    "question": "¿Qué test debo correr?",
+    "expected_sources": [
+      "09-automatizacion-niveles.md"
+    ],
+    "retrieved_sources": [
+      "06-glosario-qa.md",
+      "10-metricas-calidad.md",
+      "05-faq-qa.md"
+    ],
+    "hit_at_k": 0,
+    "recall_at_k": 0,
+    "precision_at_k": 0,
+    "mrr": 0
+  }
+]

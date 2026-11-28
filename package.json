@@ -5,7 +5,11 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "ask": "tsx scripts/ask.ts"
+    "ask": "tsx scripts/ask.ts",
+    "eval:retrieval": "tsx scripts/eval-retrieval.ts",
+    "experiment:chunking": "tsx scripts/experiment-chunking.ts",
+    "experiment:embeddings": "tsx scripts/experiment-embeddings.ts",
+    "quality-gate:retrieval": "tsx scripts/quality-gate-retrieval.ts"
   },
   "keywords": [],
   "author": "",
