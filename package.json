@@ -9,7 +9,8 @@
     "eval:retrieval": "tsx scripts/eval-retrieval.ts",
     "experiment:chunking": "tsx scripts/experiment-chunking.ts",
     "experiment:embeddings": "tsx scripts/experiment-embeddings.ts",
-    "quality-gate:retrieval": "tsx scripts/quality-gate-retrieval.ts"
+    "quality-gate:retrieval": "tsx scripts/quality-gate-retrieval.ts",
+    "quality-gate:generation": "tsx scripts/quality-gate-generation.ts"
   },
   "keywords": [],
   "author": "",
