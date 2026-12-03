@@ -1,0 +1,31 @@
+{
+  "id": "traj-1796280685811",
+  "question": "¿Hay bugs críticos abiertos y cuál es el SLA?",
+  "finalAnswer": "## SLA para bugs críticos\n\nSegún la base de conocimiento, el SLA de resolución para un bug **crítico es de 4 horas** (fuente: `04-politicas-calidad.md` y confirmado en `05-faq-qa.md`).\n\n**SLAs completos por severidad** (fuente: `04-politicas-calidad.md`):\n\n| Severidad | SLA de resolución |\n|-----------|-------------------|\n| Crítico | 4 horas |\n| Alto | 24 horas |\n| Medio | 3 días |\n| Bajo | 7 días |\n\n**Criterio de severidad \"Crítico\"**: el sistema no funciona, pérdida de datos o bloqueo total de usuarios.\n\nAdemás, recuerda que los **criterios de salida para release** exigen que **no haya bugs críticos ni altos abiertos** (fuente: `04-politicas-calidad.md`).\n\n## Sobre los bugs críticos abiertos\n\n⚠️ **No tengo suficiente información** para decirte cuántos bugs críticos hay abiertos actualmente. La base de conocimiento solo contiene las políticas y definiciones, no el estado en vivo del backlog de bugs.\n\nPara conocer el estado actual necesitaría que me indiques:\n- Un **ID de corrida de pruebas** (ej. `run-001`) para revisar su estado, o\n- Acceso al listado de tickets abiertos (el sistema de tickets se gestiona en Jira según `05-faq-qa.md`).\n\n¿Quieres que revise alguna corrida de pruebas específica o que te ayude a crear un ticket para un bug crítico?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "bugs críticos abiertos y SLA de resolución"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 45,
+      "timestamp": "2026-12-03T06:51:23.377Z"
+    },
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "política de severidad de bugs y tiempos de respuesta SLA"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 23,
+      "timestamp": "2026-12-03T06:51:23.400Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3737,
+  "startedAt": "2026-12-03T06:51:22.074Z",
+  "finishedAt": "2026-12-03T06:51:25.811Z"
+}

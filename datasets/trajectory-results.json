@@ -1,0 +1,123 @@
+[
+  {
+    "id": "TRAJ-01",
+    "question": "¿Cuáles son los criterios de salida para un release?",
+    "correct_tools": true,
+    "within_step_budget": true,
+    "reasonable_arguments": true,
+    "score": 1
+  },
+  {
+    "id": "TRAJ-02",
+    "question": "¿Cómo está la corrida de pruebas run-001?",
+    "correct_tools": true,
+    "within_step_budget": true,
+    "reasonable_arguments": true,
+    "score": 1
+  },
+  {
+    "id": "TRAJ-03",
+    "question": "¿Hay bugs críticos abiertos y cuál es el SLA?",
+    "correct_tools": false,
+    "within_step_budget": false,
+    "reasonable_arguments": true,
+    "score": 0.3333333333333333,
+    "reason": "Herramientas incorrectas: usó search_kb, esperaba search_kb, get_test_run_status"
+  },
+  {
+    "id": "TRAJ-04",
+    "question": "¿Qué es un smoke test?",
+    "correct_tools": true,
+    "within_step_budget": true,
+    "reasonable_arguments": true,
+    "score": 1
+  },
+  {
+    "id": "TRAJ-05",
+    "question": "¿Cuál es la URL del ambiente QA?",
+    "correct_tools": true,
+    "within_step_budget": true,
+    "reasonable_arguments": true,
+    "score": 1
+  },
+  {
+    "id": "TRAJ-06",
+    "question": "¿Qué severidad tiene un bug que bloquea a todos los usuarios?",
+    "correct_tools": true,
+    "within_step_budget": true,
+    "reasonable_arguments": true,
+    "score": 1
+  },
+  {
+    "id": "TRAJ-07",
+    "question": "¿Cómo creo un nuevo owner usando la API?",
+    "correct_tools": true,
+    "within_step_budget": true,
+    "reasonable_arguments": true,
+    "score": 1
+  },
+  {
+    "id": "TRAJ-08",
+    "question": "¿Cuál es el SLA de resolución para un bug crítico?",
+    "correct_tools": true,
+    "within_step_budget": true,
+    "reasonable_arguments": true,
+    "score": 1
+  },
+  {
+    "id": "TRAJ-09",
+    "question": "¿Qué herramientas uso para UI y cuál es el SLA de bugs críticos?",
+    "correct_tools": true,
+    "within_step_budget": true,
+    "reasonable_arguments": true,
+    "score": 1
+  },
+  {
+    "id": "TRAJ-10",
+    "question": "¿Quién es el CEO de PetClinic?",
+    "correct_tools": true,
+    "within_step_budget": true,
+    "reasonable_arguments": true,
+    "score": 1
+  },
+  {
+    "id": "TRAJ-11",
+    "question": "¿Qué es coverage y cuál es el objetivo mínimo?",
+    "correct_tools": true,
+    "within_step_budget": true,
+    "reasonable_arguments": true,
+    "score": 1
+  },
+  {
+    "id": "TRAJ-12",
+    "question": "¿Cómo reporto un bug y qué severidad le asigno si el sistema no funciona?",
+    "correct_tools": true,
+    "within_step_budget": true,
+    "reasonable_arguments": true,
+    "score": 1
+  },
+  {
+    "id": "TRAJ-13",
+    "question": "¿Cuál es el flaky rate objetivo y qué hago si un test es flaky?",
+    "correct_tools": true,
+    "within_step_budget": true,
+    "reasonable_arguments": true,
+    "score": 1
+  },
+  {
+    "id": "TRAJ-14",
+    "question": "¿Qué es un healthcheck y en qué entorno se usa?",
+    "correct_tools": true,
+    "within_step_budget": true,
+    "reasonable_arguments": true,
+    "score": 1
+  },
+  {
+    "id": "TRAJ-15",
+    "question": "¿Cuál es la diferencia entre el ambiente STAGING y PROD?",
+    "correct_tools": true,
+    "within_step_budget": true,
+    "reasonable_arguments": true,
+    "score": 1
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280171536",
+  "question": "¿Quién es el CEO de PetClinic?",
+  "finalAnswer": "No tengo suficiente información. La base de conocimiento de PetClinic no contiene información sobre quién es el CEO ni sobre la estructura organizacional de la empresa; los documentos encontrados son contenido de prueba y referencias a estrategia y políticas de calidad.",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "CEO de PetClinic"
+      },
+      "result": "[1] 23-documento-23.md:\n# Documento 23 - PetClinic\n\nContenido de prueba numero 23 del sistema PetClinic.\n\n## Referencias\n- Ver documento 01 para estrategia.\n- Ver documento 04 para politicas de calida",
+      "durationMs": 48,
+      "timestamp": "2026-12-03T06:42:50.458Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 2151,
+  "startedAt": "2026-12-03T06:42:49.385Z",
+  "finishedAt": "2026-12-03T06:42:51.536Z"
+}

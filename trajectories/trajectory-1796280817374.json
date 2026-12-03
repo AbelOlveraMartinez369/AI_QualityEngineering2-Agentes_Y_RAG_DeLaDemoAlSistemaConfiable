@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280817374",
+  "question": "¿Qué es un healthcheck y en qué entorno se usa?",
+  "finalAnswer": "Los resultados de la búsqueda no contienen información sustancial sobre healthchecks: los documentos devueltos son entradas de prueba genéricas (\"Contenido de prueba numero X\") que solo remiten a otros documentos, sin definir qué es un healthcheck ni en qué entorno se usa.\n\n**No tengo suficiente información** en la base de conocimiento de PetClinic para responder a tu pregunta.\n\n¿Quieres que intente una búsqueda con otros términos (por ejemplo \"monitoreo\", \"disponibilidad\", \"endpoint de salud\" o \"entornos\")? También puedo revisar el estado de alguna corrida de pruebas si te interesa verificar el healthcheck en la práctica.",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "healthcheck qué es y en qué entorno se usa"
+      },
+      "result": "[1] 07-documento-7.md:\n# Documento 7 - PetClinic\n\nContenido de prueba numero 7 del sistema PetClinic.\n\n## Referencias\n- Ver documento 01 para estrategia.\n- Ver documento 04 para politicas de calidad.\n",
+      "durationMs": 36,
+      "timestamp": "2026-12-03T06:53:35.567Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 2828,
+  "startedAt": "2026-12-03T06:53:34.546Z",
+  "finishedAt": "2026-12-03T06:53:37.374Z"
+}

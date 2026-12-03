@@ -1,0 +1,31 @@
+{
+  "id": "traj-1796280105181",
+  "question": "¿Hay bugs críticos abiertos y cuál es el SLA?",
+  "finalAnswer": "## SLA para bugs críticos\n\nSegún las **Políticas de Calidad** ([04-politicas-calidad.md]) y las **Métricas de Calidad** ([10-metricas-calidad.md]):\n\n| Severidad | SLA de resolución |\n|---|---|\n| **Crítico** | **4 horas** |\n| Alto | 24 horas |\n| Medio | 3 días |\n| Bajo | 7 días |\n\nUn bug se considera **crítico** cuando: el sistema no funciona, hay pérdida de datos o hay bloqueo total de usuarios. Además, los criterios de salida para release exigen que **no haya bugs críticos ni altos abiertos** ([04-politicas-calidad.md]).\n\n## Sobre los bugs críticos abiertos\n\n**No tengo suficiente información** para decirte cuántos bugs críticos hay abiertos actualmente. La base de conocimiento solo contiene las políticas y definiciones, no el estado del backlog de bugs.\n\nPara obtenerlo necesitaría:\n- Consultar el sistema de tickets (Jira, según [05-faq-qa.md]), o\n- Que me indiques un `runId` de una corrida de pruebas concreta para revisar su estado.\n\n¿Quieres que revise alguna corrida de pruebas específica?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "bugs críticos abiertos y SLA de resolución"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 38,
+      "timestamp": "2026-12-03T06:41:43.070Z"
+    },
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "SLA severidad critical high medium low tiempos de respuesta"
+      },
+      "result": "[1] 10-metricas-calidad.md:\n# Métricas de Calidad - PetClinic\n\n## Métricas de Tests\n\n### Tasa de Pasos (Pass Rate)\nPorcentaje de tests que pasan en una ejecución. Objetivo: >95%.\n\n### Tiempo de Ejecuc",
+      "durationMs": 25,
+      "timestamp": "2026-12-03T06:41:43.095Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3615,
+  "startedAt": "2026-12-03T06:41:41.566Z",
+  "finishedAt": "2026-12-03T06:41:45.181Z"
+}

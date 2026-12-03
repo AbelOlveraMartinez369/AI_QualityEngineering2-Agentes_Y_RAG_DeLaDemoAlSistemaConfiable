@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796279705926",
+  "question": "¿Cuál es la diferencia entre el ambiente STAGING y PROD?",
+  "finalAnswer": "## Diferencias entre STAGING y PROD\n\nSegún la base de conocimiento (`08-entornos-detalle.md`), estas son las diferencias principales:\n\n| Característica | STAGING | PROD |\n|---|---|---|\n| **URL** | http://staging.petclinic.local | http://petclinic.example.com |\n| **Base de datos** | Réplica de producción (datos anonimizados) | PostgreSQL en cluster |\n| **Datos** | Se actualizan semanalmente | Reales (acceso restringido) |\n| **Uso** | Pruebas de aceptación y performance | Producción (solo lectura para QA) |\n\n### Puntos clave\n- **STAGING** es un espejo de producción pero con **datos anonimizados** que se refrescan **semanalmente**, y está destinado a **pruebas de aceptación y de performance**.\n- **PROD** contiene **datos reales** con acceso restringido, y para el equipo de QA es de **solo lectura**.\n\n> ⚠️ Nota: la estrategia de automatización (`01-estrategia-automatizacion.md`) solo lista DEV, QA y PROD como ambientes, sin mencionar STAGING. Si necesitas confirmar si STAGING está incluido en el pipeline de CI/CD, no tengo suficiente información en la KB; puedo buscar más si lo deseas.\n\n**Fuente:** `08-entornos-detalle.md` (Detalle de Entornos - PetClinic)",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "diferencia entre ambiente STAGING y PROD"
+      },
+      "result": "[1] 08-entornos-detalle.md:\n# Detalle de Entornos - PetClinic\n\n## Ambiente DEV\n- **URL:** http://localhost:8080\n- **Base de datos:** PostgreSQL local (puerto 5432)\n- **Datos:** Se reinician con cada d",
+      "durationMs": 51,
+      "timestamp": "2026-12-03T06:35:02.935Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 4015,
+  "startedAt": "2026-12-03T06:35:01.911Z",
+  "finishedAt": "2026-12-03T06:35:05.926Z"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796279691385",
+  "question": "¿Qué es coverage y cuál es el objetivo mínimo?",
+  "finalAnswer": "## Coverage (Cobertura)\n\nSegún el **Glosario de QA de PetClinic** [3], coverage es la *\"métrica que indica qué porcentaje del código se ejecuta durante las pruebas. Una cobertura alta no garantiza que las pruebas sean buenas.\"*\n\n## Objetivo mínimo\n\nSegún la **Estrategia de Automatización de Pruebas** [1], dentro de los **Criterios de Salida** se establece:\n\n- **Cobertura mínima del 80% en flujos críticos** ✅\n\nLos otros criterios de salida que acompañan a este objetivo son:\n- Todos los tests deben pasar en CI/CD\n- Tiempo de ejecución menor a 15 minutos\n\n⚠️ **Nota importante:** el objetivo del 80% aplica específicamente a **flujos críticos**, no necesariamente al total del código. Y como recuerda el glosario, una cobertura alta por sí sola no garantiza la calidad de las pruebas.\n\n**Fuentes:**\n- [1] `01-estrategia-automatizacion.md` — Estrategia de Automatización de Pruebas\n- [3] `06-glosario-qa.md` — Glosario de QA",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "coverage objetivo mínimo cobertura de pruebas"
+      },
+      "result": "[1] 01-estrategia-automatizacion.md:\n# Estrategia de Automatización de Pruebas - PetClinic\n\n## Objetivo\nEstablecer los lineamientos para la automatización de pruebas en PetClinic.\n\n## Criterios de Sal",
+      "durationMs": 69,
+      "timestamp": "2026-12-03T06:34:49.390Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3072,
+  "startedAt": "2026-12-03T06:34:48.312Z",
+  "finishedAt": "2026-12-03T06:34:51.384Z"
+}

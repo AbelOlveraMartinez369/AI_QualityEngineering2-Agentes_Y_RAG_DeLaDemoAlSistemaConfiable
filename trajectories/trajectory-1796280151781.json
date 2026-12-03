@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280151781",
+  "question": "¿Cuál es el SLA de resolución para un bug crítico?",
+  "finalAnswer": "El SLA de resolución para un bug **crítico es de 4 horas**.\n\nSegún las **Políticas de Calidad** de PetClinic (fuente [1]), los SLAs de resolución son:\n\n| Severidad | SLA de resolución |\n|-----------|-------------------|\n| **Crítico** | **4 horas** |\n| Alto | 24 horas |\n| Medio | 3 días |\n| Bajo | 7 días |\n\nEsta información se confirma también en el **FAQ interno de QA** (fuente [2]) y en las **Métricas de Calidad** (fuente [3]), donde el MTTR objetivo para bugs críticos es <4 horas.\n\nAdemás, ten en cuenta que un bug se clasifica como **crítico** cuando:\n- El sistema no funciona\n- Hay pérdida de datos\n- Hay bloqueo total de usuarios\n\n¿Necesitas que revise el estado de alguna corrida de pruebas o que cree un ticket de bug?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "SLA de resolución para bug crítico"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 31,
+      "timestamp": "2026-12-03T06:42:30.062Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 2568,
+  "startedAt": "2026-12-03T06:42:29.213Z",
+  "finishedAt": "2026-12-03T06:42:31.781Z"
+}

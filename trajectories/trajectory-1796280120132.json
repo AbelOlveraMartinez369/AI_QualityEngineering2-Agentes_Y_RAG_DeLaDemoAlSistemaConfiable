@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280120132",
+  "question": "¿Qué es un smoke test?",
+  "finalAnswer": "Según el **Glosario de QA de PetClinic** (documento `06-glosario-qa.md`):\n\n> **Smoke Test**: Prueba rápida que verifica que las funciones críticas de una versión funcionan antes de hacer pruebas más profundas.\n\nEn otras palabras, es una verificación inicial y superficial que confirma que lo esencial del sistema está operativo, para decidir si vale la pena continuar con una batería de pruebas más completa (como las de regresión).\n\n📄 *Fuente: `06-glosario-qa.md` — Glosario de QA de PetClinic.*\n\n¿Quieres que te explique cómo se relaciona con otros conceptos del glosario (por ejemplo, Regression Test o Healthcheck) o cómo se aplica en el flujo de CI de PetClinic?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "¿Qué es un smoke test?"
+      },
+      "result": "[1] 06-glosario-qa.md:\n# Glosario de QA - PetClinic\n\n## Términos Técnicos\n\n### Smoke Test\nPrueba rápida que verifica que las funciones críticas de una versión funcionan antes de hacer pruebas más prof",
+      "durationMs": 48,
+      "timestamp": "2026-12-03T06:41:58.103Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3071,
+  "startedAt": "2026-12-03T06:41:57.061Z",
+  "finishedAt": "2026-12-03T06:42:00.132Z"
+}

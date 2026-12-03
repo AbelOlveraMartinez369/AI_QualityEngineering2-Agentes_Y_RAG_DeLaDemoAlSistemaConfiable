@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280124227",
+  "question": "¿Qué es un smoke test?",
+  "finalAnswer": "## Smoke Test\n\nSegún el **Glosario de QA de PetClinic** (documento `06-glosario-qa.md`):\n\n> **Smoke Test:** Prueba rápida que verifica que las funciones críticas de una versión funcionan antes de hacer pruebas más profundas.\n\n### En pocas palabras\nEs una verificación \"de humo\" — rápida y superficial — que responde a la pregunta: *¿la build es lo suficientemente estable como para justificar invertir tiempo en pruebas más profundas?*\n\n**Características clave:**\n- **Rápido:** cubre solo los caminos críticos, no toda la funcionalidad.\n- **Puerta de entrada:** si el smoke test falla, se rechaza la build y no se continúa con la suite completa (regresión, UI, etc.).\n- **Contraste con Regression Test:** el smoke test valida que lo esencial *funciona*; el regression test valida que lo que ya funcionaba *sigue funcionando* tras un cambio.\n\n### Contexto relacionado en PetClinic\n- Si un test falla en CI, el **FAQ interno de QA** (`05-faq-qa.md`) indica revisar el log en GitHub Actions, reproducir localmente con `npm run test:ui` y, si el fallo es real, crear un bug ticket.\n- Los objetivos de calidad en `10-metricas-calidad.md` (pass rate >95%, flaky rate <2%) aplican también a los smoke tests.\n\n¿Quieres que te ayude a definir qué casos debería cubrir el smoke test de PetClinic, o a revisar el estado de alguna corrida de pruebas?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "¿Qué es un smoke test?"
+      },
+      "result": "[1] 06-glosario-qa.md:\n# Glosario de QA - PetClinic\n\n## Términos Técnicos\n\n### Smoke Test\nPrueba rápida que verifica que las funciones críticas de una versión funcionan antes de hacer pruebas más prof",
+      "durationMs": 30,
+      "timestamp": "2026-12-03T06:42:01.120Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 4095,
+  "startedAt": "2026-12-03T06:42:00.132Z",
+  "finishedAt": "2026-12-03T06:42:04.227Z"
+}

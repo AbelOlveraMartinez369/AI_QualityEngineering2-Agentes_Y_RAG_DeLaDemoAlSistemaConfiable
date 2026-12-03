@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280096461",
+  "question": "¿Cómo está la corrida de pruebas run-001?",
+  "finalAnswer": "## Estado de la corrida run-001 ✅\n\n| Campo | Valor |\n|---|---|\n| **Estado** | `passed` (exitoso) |\n| **Total de pruebas** | 42 |\n| **Pasadas** | 42 |\n| **Fallidas** | 0 |\n| **Omitidas** | 0 |\n| **Duración** | 8m 23s |\n| **Fecha/hora** | 2026-11-29 10:00:00 UTC |\n\nLa corrida **run-001** finalizó correctamente: las 42 pruebas pasaron sin fallos ni pruebas omitidas. No hay nada que reportar como bug en esta ejecución.\n\n¿Quieres que revise alguna otra corrida o necesitas algo más?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "get_test_run_status",
+      "arguments": {
+        "runId": "run-001"
+      },
+      "result": "Estado de la corrida run-001:\n{\n  \"runId\": \"run-001\",\n  \"status\": \"passed\",\n  \"totalTests\": 42,\n  \"passed\": 42,\n  \"failed\": 0,\n  \"skipped\": 0,\n  \"duration\": \"8m 23s\",\n  \"timestamp\": \"2026-11-29T10:00:",
+      "durationMs": 2,
+      "timestamp": "2026-12-03T06:41:34.942Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 2404,
+  "startedAt": "2026-12-03T06:41:34.057Z",
+  "finishedAt": "2026-12-03T06:41:36.461Z"
+}

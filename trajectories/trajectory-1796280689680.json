@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280689680",
+  "question": "¿Qué es un smoke test?",
+  "finalAnswer": "## Smoke Test\n\nSegún el **Glosario de QA de PetClinic** (fuente: `06-glosario-qa.md`):\n\n> **Smoke Test**: Prueba rápida que verifica que las funciones críticas de una versión funcionan antes de hacer pruebas más profundas.\n\n### En otras palabras\nEs una verificación superficial pero amplia que actúa como \"control de sanidad\" (*sanity check*) de un build: si el smoke test falla, no tiene sentido invertir tiempo en la suite completa de pruebas, porque lo básico ni siquiera funciona.\n\n### Para complementar el contexto\n- **Regression Test** (misma fuente): prueba que se ejecuta *después* de un cambio para verificar que las funcionalidades existentes siguen funcionando. A diferencia del smoke test, es más profundo y específico.\n- **Healthcheck** (misma fuente): verificación periódica de Docker Compose para confirmar que un contenedor está saludable y listo para recibir tráfico. Es el equivalente al smoke test, pero a nivel de infraestructura.\n\n### Relación con las métricas de calidad\nAunque el glosario no lo indica explícitamente, los objetivos de `10-metricas-calidad.md` aplican a este tipo de pruebas: **Pass Rate >95%**, **Tiempo de Ejecución <15 min para UI y <5 min para API**, y **Flaky Rate <2%**.\n\n¿Quieres que revise el estado de alguna corrida de pruebas en particular, o que busque si PetClinic tiene un conjunto de smoke tests definido?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "¿Qué es un smoke test?"
+      },
+      "result": "[1] 06-glosario-qa.md:\n# Glosario de QA - PetClinic\n\n## Términos Técnicos\n\n### Smoke Test\nPrueba rápida que verifica que las funciones críticas de una versión funcionan antes de hacer pruebas más prof",
+      "durationMs": 56,
+      "timestamp": "2026-12-03T06:51:26.769Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3863,
+  "startedAt": "2026-12-03T06:51:25.817Z",
+  "finishedAt": "2026-12-03T06:51:29.680Z"
+}

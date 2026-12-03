@@ -11,7 +11,10 @@
     "experiment:embeddings": "tsx scripts/experiment-embeddings.ts",
     "quality-gate:retrieval": "tsx scripts/quality-gate-retrieval.ts",
     "quality-gate:generation": "tsx scripts/quality-gate-generation.ts",
-    "agent": "tsx scripts/agent.ts"
+    "agent": "tsx scripts/agent.ts",
+    "eval:trajectory": "tsx scripts/eval-trajectory.ts",
+    "analyze:flakiness": "tsx scripts/analyze-flakiness.ts",
+    "quality-gate:trajectory": "tsx scripts/quality-gate-trajectory.ts"
   },
   "keywords": [],
   "author": "",

@@ -1,0 +1,31 @@
+{
+  "id": "traj-1796280109071",
+  "question": "¿Hay bugs críticos abiertos y cuál es el SLA?",
+  "finalAnswer": "## SLA para bugs críticos\n\nSegún la base de conocimiento, el SLA de resolución para un bug **crítico es de 4 horas** (fuente: `04-politicas-calidad.md` y `05-faq-qa.md`).\n\n**SLAs completos por severidad** (fuente: `04-politicas-calidad.md`):\n\n| Severidad | SLA de resolución |\n|-----------|-------------------|\n| Crítico | 4 horas |\n| Alto | 24 horas |\n| Medio | 3 días |\n| Bajo | 7 días |\n\n**Definición de \"Crítico\"**: el sistema no funciona, pérdida de datos o bloqueo total de usuarios.\n\n**Dato adicional relevante**: los criterios de salida para release exigen que **no haya bugs críticos ni altos abiertos** (fuente: `04-politicas-calidad.md`).\n\n---\n\n⚠️ **Sobre \"¿hay bugs críticos abiertos?\"**: No tengo suficiente información para responder esa parte. Mis herramientas disponibles solo permiten consultar el estado de una corrida de pruebas concreta (necesitaría un ID de run, ej. `run-001`) y crear tickets, pero no puedo listar los bugs abiertos del sistema.\n\nSi me indicas un ID de corrida de pruebas, puedo revisar si esa ejecución reportó fallos críticos. ¿Quieres que lo consulte?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "bugs críticos abiertos y SLA de resolución"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 34,
+      "timestamp": "2026-12-03T06:41:46.546Z"
+    },
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "política de severidad de bugs y tiempos de respuesta SLA"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 16,
+      "timestamp": "2026-12-03T06:41:46.562Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3889,
+  "startedAt": "2026-12-03T06:41:45.182Z",
+  "finishedAt": "2026-12-03T06:41:49.071Z"
+}

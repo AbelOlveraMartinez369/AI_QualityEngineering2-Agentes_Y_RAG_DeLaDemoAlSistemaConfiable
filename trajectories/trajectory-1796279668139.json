@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796279668139",
+  "question": "¿Qué es un smoke test?",
+  "finalAnswer": "## Smoke Test\n\nSegún el **Glosario de QA de PetClinic** (documento `06-glosario-qa.md`):\n\n> **Smoke Test:** Prueba rápida que verifica que las funciones críticas de una versión funcionan antes de hacer pruebas más profundas.\n\n### En pocas palabras\nEs una verificación \"de humo\" — rápida y superficial — que responde a la pregunta: *¿la build es lo suficientemente estable como para invertir tiempo en probarla a fondo?*\n\n### Características clave\n- **Rápido:** cubre solo lo esencial, no la funcionalidad completa.\n- **Puerta de entrada:** si el smoke test falla, se rechaza la versión y no se continúa con pruebas más profundas (regresión, integración, etc.).\n- **Enfocado en lo crítico:** flujos principales como login, alta de una mascota o agendamiento de una visita.\n\n### Diferencia con otros términos del glosario\n| Término | Propósito |\n|---|---|\n| **Smoke Test** | ¿La versión básica funciona? (antes de probar a fondo) |\n| **Regression Test** | ¿Los cambios rompieron algo que ya funcionaba? (después de un cambio) |\n| **Healthcheck** | ¿El contenedor está saludable y listo para recibir tráfico? (infraestructura) |\n\n**Fuente:** `06-glosario-qa.md` — Glosario de QA de PetClinic.\n\n¿Quieres que busque si PetClinic tiene un smoke test definido en su estrategia de pruebas o en alguna corrida específica?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "¿Qué es un smoke test?"
+      },
+      "result": "[1] 06-glosario-qa.md:\n# Glosario de QA - PetClinic\n\n## Términos Técnicos\n\n### Smoke Test\nPrueba rápida que verifica que las funciones críticas de una versión funcionan antes de hacer pruebas más prof",
+      "durationMs": 51,
+      "timestamp": "2026-12-03T06:34:24.914Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 4194,
+  "startedAt": "2026-12-03T06:34:23.945Z",
+  "finishedAt": "2026-12-03T06:34:28.139Z"
+}

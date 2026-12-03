@@ -1,0 +1,31 @@
+{
+  "id": "traj-1796280169385",
+  "question": "¿Qué herramientas uso para UI y cuál es el SLA de bugs críticos?",
+  "finalAnswer": "Aquí tienes la información:\n\n## 🖥️ Herramientas para pruebas de UI\n\n- **Playwright** es la herramienta oficial para pruebas de interfaz, usando el patrón **Page Object Model** (fuente: `01-estrategia-automatizacion.md` y `09-automatizacion-niveles.md`).\n- **Allure** se usa para los reportes (fuente: `01-estrategia-automatizacion.md`).\n- **Navegador por defecto:** Chromium. Firefox y WebKit están disponibles pero no son obligatorios (fuente: `05-faq-qa.md`).\n- **Ubicación en la pirámide:** los tests de UI son el \"tope\" y deben cubrir solo flujos críticos de usuario (máximo 20% del total), ejecutándose en CI/CD después de los tests de API (fuente: `09-automatizacion-niveles.md`).\n- **Regla de oro:** si un test puede vivir en API, no lo pongas en UI (los tests de API son 10x más rápidos y 5x más estables).\n\n## ⏱️ SLA de bugs críticos\n\n- **Crítico: 4 horas** de resolución (fuente: `04-politicas-calidad.md` y `10-metricas-calidad.md`).\n- Se considera **crítico** cuando: el sistema no funciona, hay pérdida de datos o bloqueo total de usuarios.\n- Para contexto, el resto de SLAs: Alto 24 h, Medio 3 días, Bajo 7 días.\n\n¿Quieres que revise el estado de alguna corrida de pruebas o que te ayude con otra consulta?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "herramientas para pruebas de UI / frontend"
+      },
+      "result": "[1] 01-estrategia-automatizacion.md:\n# Estrategia de Automatización de Pruebas - PetClinic\n\n## Objetivo\nEstablecer los lineamientos para la automatización de pruebas en PetClinic.\n\n## Criterios de Sal",
+      "durationMs": 36,
+      "timestamp": "2026-12-03T06:42:46.759Z"
+    },
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "SLA de bugs críticos"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 13,
+      "timestamp": "2026-12-03T06:42:46.772Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3993,
+  "startedAt": "2026-12-03T06:42:45.392Z",
+  "finishedAt": "2026-12-03T06:42:49.385Z"
+}

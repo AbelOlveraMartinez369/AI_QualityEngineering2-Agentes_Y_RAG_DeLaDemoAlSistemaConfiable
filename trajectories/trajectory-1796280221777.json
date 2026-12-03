@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280221777",
+  "question": "¿Cuál es la diferencia entre el ambiente STAGING y PROD?",
+  "finalAnswer": "## Diferencias entre STAGING y PROD\n\nSegún la base de conocimiento ([08-entornos-detalle.md](08-entornos-detalle.md)):\n\n| Característica | STAGING | PROD |\n|---|---|---|\n| **URL** | http://staging.petclinic.local | http://petclinic.example.com |\n| **Base de datos** | Réplica de producción (datos anonimizados) | PostgreSQL en cluster |\n| **Datos** | Se actualizan semanalmente | Reales (acceso restringido) |\n| **Uso** | Pruebas de aceptación y performance | Producción (solo lectura para QA) |\n\n### Puntos clave\n- **STAGING** es un espejo de producción pero con **datos anonimizados** que se refrescan **semanalmente**. Está pensado para **pruebas de aceptación (UAT) y de performance**.\n- **PROD** contiene **datos reales** con acceso restringido, y para el equipo de QA es de **solo lectura** (no se ejecutan pruebas que modifiquen datos).\n\nEn resumen: STAGING es el entorno seguro para validar antes de liberar, mientras que PROD es el entorno productivo donde QA solo consulta.\n\n> Nota: otras fuentes de la KB ([01-estrategia-automatizacion.md](01-estrategia-automatizacion.md) y [03-entornos-datos.md](03-entornos-datos.md)) solo listan DEV, QA y PROD, sin detallar STAGING. La información completa de STAGING proviene únicamente de `08-entornos-detalle.md`.",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "diferencia entre ambiente STAGING y PROD"
+      },
+      "result": "[1] 08-entornos-detalle.md:\n# Detalle de Entornos - PetClinic\n\n## Ambiente DEV\n- **URL:** http://localhost:8080\n- **Base de datos:** PostgreSQL local (puerto 5432)\n- **Datos:** Se reinician con cada d",
+      "durationMs": 38,
+      "timestamp": "2026-12-03T06:43:39.497Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3546,
+  "startedAt": "2026-12-03T06:43:38.231Z",
+  "finishedAt": "2026-12-03T06:43:41.777Z"
+}

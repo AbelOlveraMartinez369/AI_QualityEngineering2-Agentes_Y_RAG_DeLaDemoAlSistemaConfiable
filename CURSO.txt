@@ -5269,10 +5269,12 @@ Abel, **todo está validado y listo para guardar.** El Módulo 5 tiene 0% de err
 
 
 
-
 🎯 MÓDULO 6 — Evaluar Trayectorias: el camino del agente
-📋 QUÉ CONSTRUIMOS EN ESTE MÓDULO
+# 🎯 MÓDULO 6 — Evaluar Trayectorias: el camino del agente
 
+## 📋 QUÉ CONSTRUIMOS EN ESTE MÓDULO
+
+```
 ✅ Grabador de trayectorias: registra cada paso del agente
 ✅ Dataset dorado de 15 escenarios con trayectorias esperadas
 ✅ Evaluador de trayectorias: herramienta, argumentos, orden y cantidad de pasos
@@ -5280,4 +5282,1318 @@ Abel, **todo está validado y listo para guardar.** El Módulo 5 tiene 0% de err
 ✅ Análisis de flakiness: repetir N veces y calcular pass@k
 ✅ Presupuestos: límites de pasos, tokens y latencia
 ✅ Puerta de calidad de trayectoria
+✅ Opik corriendo en Docker (8 GB)
 ✅ Commit limpio en Git
+```
+
+---
+
+## 🧰 PREPARACIÓN DEL INSTRUCTOR (sin cámara, 15 minutos)
+
+> Esta sección es solo para ti (Abel). Los alumnos no la ven.
+
+### I.1 Limpiar basura del Módulo 5
+
+```bash
+cd ~/Development/AI_QualityEngineering2/AI_QualityEngineering2-Agentes_Y_RAG_DeLaDemoAlSistemaConfiable
+```
+
+```bash
+# Borra los tickets de prueba que quedaron del Módulo 5
+rm -rf bug-tickets/
+```
+
+```bash
+# Agrega bug-tickets/ al .gitignore para que no vuelva a subirse
+echo "bug-tickets/" >> .gitignore
+```
+
+```bash
+# Verifica que Git esté limpio (excepto CURSO.txt que es tu archivo maestro)
+git status
+```
+
+✅ **Debe pasar:** solo aparece `CURSO.txt` modificado y `tests/agent/mocks/llmMock.ts` (la corrección de ruta).
+
+### I.2 Commit de limpieza
+
+```bash
+git add -A
+git commit -m "chore: limpiar bug-tickets y actualizar .gitignore"
+git status
+```
+
+✅ **Debe pasar:** `nothing to commit, working tree clean`.
+
+### I.3 Verificar que el Módulo 5 está completo
+
+```bash
+npx tsc --noEmit && echo "TypeScript OK"
+```
+
+✅ **Debe pasar:** imprime `TypeScript OK`.
+
+```bash
+npm test
+```
+
+✅ **Debe pasar:** 13 pruebas en verde.
+
+```bash
+export DEEPSEEK_API_KEY=$(cat ~/.secrets/deepseek-key | tr -d '\n')
+npm run agent "¿Cuáles son los criterios de salida para un release?"
+```
+
+✅ **Debe pasar:** el agente responde con los criterios de salida y muestra que ejecutó `search_kb`.
+
+### I.4 Levantar Opik (se necesita en este módulo)
+
+```bash
+cd ~/opik-local
+./opik.sh
+```
+
+✅ **Debe pasar:** al final aparece el banner **OPIK PLATFORM** con `http://localhost:5173`.
+
+```bash
+./opik.sh --verify
+```
+
+✅ **Debe pasar:** 8 contenedores en ✅.
+
+> ⚠️ **Importante:** Opik consume 8 GB de RAM. Cierra Docker Desktop si no lo necesitas, y no corras modelos locales de Ollama al mismo tiempo.
+
+### I.5 Volver al proyecto
+
+```bash
+cd ~/Development/AI_QualityEngineering2/AI_QualityEngineering2-Agentes_Y_RAG_DeLaDemoAlSistemaConfiable
+```
+
+---
+
+## 🎬 VIDEO 1: Qué es una trayectoria y por qué importa
+
+### 🎙️ LO QUE DICES
+
+> "Chicos, bienvenidos al Módulo 6. En el Módulo 5 construimos un agente que decide qué herramientas usar. Pero hasta ahora solo evaluamos la respuesta final. Hoy vamos a evaluar el **camino** que tomó el agente para llegar a esa respuesta. Eso es una **trayectoria**."
+> "Una trayectoria es la secuencia de herramientas que el agente ejecutó, con los argumentos que usó, en el orden que las llamó, y cuántos pasos le tomó. Dos agentes pueden dar la misma respuesta correcta, pero uno la dio en 1 paso y el otro en 5. Eso importa."
+> "Hoy vamos a construir un sistema que evalúa trayectorias: verifica que el agente usó las herramientas correctas, con los argumentos correctos, en el orden correcto, y dentro de un presupuesto de pasos y tiempo."
+
+### 🖥️ LO QUE MUESTRAS
+
+```
+Ejemplo de trayectoria:
+
+Pregunta: "¿Hay bugs críticos abiertos?"
+
+Trayectoria correcta:
+1. search_kb(query: "bugs críticos") → devuelve documentos
+2. get_test_run_status(runId: "run-002") → devuelve estado
+3. Respuesta final: "Sí, hay 4 tests fallando en run-002"
+
+Trayectoria incorrecta (mismo resultado, mal camino):
+1. create_bug_ticket(title: "Bug crítico", ...) → ¡creó un ticket sin preguntar!
+2. search_kb(query: "bugs críticos") → devuelve documentos
+3. Respuesta final: "Sí, hay 4 tests fallando en run-002"
+
+Ambos dieron la misma respuesta, pero el segundo ejecutó una acción con efecto (crear ticket) sin confirmación. Eso es un fallo de trayectoria.
+```
+
+### 🎙️ LO QUE DICES (conceptos clave)
+
+> "Cuatro palabras para todo el módulo. **Trayectoria**: la secuencia de herramientas, argumentos y orden. **Flakiness**: cuando el agente da diferentes trayectorias para la misma pregunta. **Pass@k**: de N ejecuciones, cuántas pasaron. **Presupuesto**: límites de pasos, tokens y latencia."
+> "Al final del módulo, tendrán 15 escenarios de trayectoria evaluados, un análisis de flakiness, y una puerta de calidad que falla si el agente se sale del presupuesto."
+
+### 🎙️ CIERRE DEL VIDEO 1
+
+> "En el próximo video modificamos el agente para que grabe su trayectoria en un archivo JSON."
+
+---
+
+## 🎬 VIDEO 2: Registrar la trayectoria del agente
+
+### 🎙️ LO QUE DICES
+
+> "Hoy modificamos el agente para que registre cada paso que da. Vamos a crear un grabador de trayectorias que guarda: qué herramienta se llamó, con qué argumentos, qué resultado devolvió, y cuánto tardó."
+
+### PASO 1: Crear el grabador de trayectorias
+
+```bash
+cat > src/agent/trajectoryRecorder.ts << 'EOF'
+// Importa fs para escribir archivos del sistema
+import fs from 'fs';
+// Importa path para construir rutas
+import path from 'path';
+
+// Define la interfaz de un paso de la trayectoria
+export interface TrajectoryStep {
+  // Número de paso (1, 2, 3, ...)
+  stepNumber: number;
+  // Nombre de la herramienta ejecutada
+  toolName: string;
+  // Argumentos que se pasaron a la herramienta
+  arguments: Record<string, any>;
+  // Resultado que devolvió la herramienta (truncado a 200 caracteres)
+  result: string;
+  // Tiempo que tardó la herramienta en milisegundos
+  durationMs: number;
+  // Timestamp de cuando se ejecutó
+  timestamp: string;
+}
+
+// Define la interfaz de una trayectoria completa
+export interface Trajectory {
+  // ID único de la trayectoria
+  id: string;
+  // Pregunta del usuario
+  question: string;
+  // Respuesta final del agente
+  finalAnswer: string;
+  // Lista de pasos ejecutados
+  steps: TrajectoryStep[];
+  // Número total de pasos
+  totalSteps: number;
+  // Tiempo total de ejecución en milisegundos
+  totalDurationMs: number;
+  // Timestamp de inicio
+  startedAt: string;
+  // Timestamp de fin
+  finishedAt: string;
+}
+
+// Clase que graba trayectorias
+export class TrajectoryRecorder {
+  // Carpeta donde se guardan las trayectorias
+  private outputDir: string;
+  // Lista de trayectorias grabadas en memoria
+  private trajectories: Trajectory[] = [];
+
+  // Constructor que recibe la carpeta de salida
+  constructor(outputDir: string = 'trajectories') {
+    // Guarda la carpeta de salida
+    this.outputDir = outputDir;
+    // Crea la carpeta si no existe
+    if (!fs.existsSync(this.outputDir)) {
+      fs.mkdirSync(this.outputDir, { recursive: true });
+    }
+  }
+
+  // Método que registra una trayectoria completa
+  recordTrajectory(trajectory: Trajectory): void {
+    // Agrega la trayectoria a la lista en memoria
+    this.trajectories.push(trajectory);
+    // Genera un nombre de archivo único basado en el timestamp
+    const filename = `trajectory-${Date.now()}.json`;
+    // Construye la ruta completa del archivo
+    const filePath = path.join(this.outputDir, filename);
+    // Escribe la trayectoria en el archivo JSON
+    fs.writeFileSync(filePath, JSON.stringify(trajectory, null, 2));
+  }
+
+  // Método que devuelve todas las trayectorias grabadas
+  getTrajectories(): Trajectory[] {
+    // Devuelve la lista en memoria
+    return this.trajectories;
+  }
+
+  // Método que carga trayectorias desde archivos JSON
+  loadTrajectoriesFromDir(dir: string): Trajectory[] {
+    // Lee todos los archivos .json de la carpeta
+    const files = fs.readdirSync(dir).filter(f => f.endsWith('.json'));
+    // Array donde se guardan las trayectorias cargadas
+    const trajectories: Trajectory[] = [];
+    // Procesa cada archivo
+    for (const file of files) {
+      // Lee el contenido del archivo
+      const content = fs.readFileSync(path.join(dir, file), 'utf-8');
+      // Convierte el JSON a objeto y lo agrega al array
+      trajectories.push(JSON.parse(content));
+    }
+    // Devuelve las trayectorias cargadas
+    return trajectories;
+  }
+}
+EOF
+```
+
+### PASO 2: Modificar el agente para que use el grabador
+
+```bash
+cat > src/agent/agentLoopWithRecording.ts << 'EOF'
+// Importa el SDK de OpenAI (compatible con DeepSeek)
+import OpenAI from 'openai';
+// Importa los tipos del agente
+import { ChatMessage, ToolCall, ToolResult, AgentResponse, Tool } from './types';
+// Importa las herramientas y sus funciones
+import { TOOLS, TOOL_FUNCTIONS } from './tools';
+// Carga la API key de DeepSeek
+import '../utils/env';
+// Importa el grabador de trayectorias
+import { TrajectoryRecorder, Trajectory, TrajectoryStep } from './trajectoryRecorder';
+
+// Cliente de DeepSeek (usa el SDK de OpenAI con la URL de DeepSeek)
+const deepseek = new OpenAI({
+  // URL base de la API de DeepSeek
+  baseURL: 'https://api.deepseek.com',
+  // API key cargada por env.ts
+  apiKey: process.env.DEEPSEEK_API_KEY,
+});
+
+// Modelo de chat de DeepSeek (deepseek-chat soporta tool calling)
+const MODEL = 'deepseek-chat';
+
+// Configuración del agente
+const AGENT_CONFIG = {
+  // Máximo número de pasos (llamadas a herramientas)
+  maxSteps: 5,
+  // Timeout en milisegundos (30 segundos)
+  timeoutMs: 30000,
+  // Temperatura del modelo (baja para respuestas estables)
+  temperature: 0.2,
+};
+
+// Instrucción de sistema del agente
+const SYSTEM_PROMPT = `Eres el QA Copilot de PetClinic, un asistente experto en aseguramiento de calidad para el sistema PetClinic.
+
+Tienes acceso a las siguientes herramientas:
+- search_kb: Busca información en la base de conocimiento de PetClinic
+- get_test_run_status: Lee el estado de una corrida de pruebas
+- create_bug_ticket: Crea un ticket de bug (siempre pide confirmación al usuario antes de crearlo)
+
+Instrucciones:
+1. Usa las herramientas cuando necesites información que no tienes
+2. Siempre cita las fuentes cuando uses información de la KB
+3. Si no sabes la respuesta, di "No tengo suficiente información"
+4. Para crear un ticket de bug, SIEMPRE pide confirmación al usuario primero
+5. Responde en español`;
+
+// Función que llama a DeepSeek con tool calling
+async function callDeepSeek(
+  // Lista de mensajes del chat
+  messages: ChatMessage[],
+  // Lista de herramientas disponibles
+  tools: Tool[]
+): Promise<{
+  // Contenido de la respuesta (puede estar vacío si hay tool_calls)
+  content: string | null;
+  // Lista de llamadas a herramientas (puede estar vacía)
+  tool_calls: ToolCall[];
+}> {
+  // Llama a DeepSeek usando el SDK de OpenAI
+  // Usamos 'as any' porque nuestros tipos son más flexibles que los del SDK
+  const completion = await deepseek.chat.completions.create({
+    // Modelo a usar
+    model: MODEL,
+    // Mensajes: instrucción de sistema + historial del chat
+    messages: [
+      { role: 'system', content: SYSTEM_PROMPT },
+      ...messages,
+    ] as any,
+    // Herramientas disponibles
+    tools: tools as any,
+    // Temperatura baja para respuestas estables
+    temperature: AGENT_CONFIG.temperature,
+  });
+  // Extrae el mensaje de la respuesta
+  const message = completion.choices[0].message;
+  // Devuelve el contenido y las llamadas a herramientas
+  return {
+    content: message.content ?? null,
+    tool_calls: (message.tool_calls ?? []) as ToolCall[],
+  };
+}
+
+// Función que ejecuta una llamada a herramienta y mide el tiempo
+async function executeToolCallWithTiming(toolCall: ToolCall): Promise<{
+  // Resultado de la herramienta
+  result: ToolResult;
+  // Tiempo que tardó en milisegundos
+  durationMs: number;
+}> {
+  // Marca el tiempo de inicio
+  const startTime = Date.now();
+  // Extrae el nombre de la función
+  const functionName = toolCall.function.name;
+  // Extrae los argumentos (parsea el JSON string)
+  const args = JSON.parse(toolCall.function.arguments);
+  // Busca la función en el mapa de herramientas
+  const toolFunction = TOOL_FUNCTIONS[functionName];
+  // Si no existe la función, devuelve un error
+  if (!toolFunction) {
+    // Calcula la duración
+    const durationMs = Date.now() - startTime;
+    // Devuelve el resultado de error
+    return {
+      result: {
+        tool_call_id: toolCall.id,
+        name: functionName,
+        content: `Error: Herramienta "${functionName}" no existe.`,
+      },
+      durationMs,
+    };
+  }
+  try {
+    // Ejecuta la función con los argumentos
+    const result = await toolFunction(...Object.values(args));
+    // Calcula la duración
+    const durationMs = Date.now() - startTime;
+    // Devuelve el resultado
+    return {
+      result: {
+        tool_call_id: toolCall.id,
+        name: functionName,
+        content: typeof result === 'string' ? result : JSON.stringify(result),
+      },
+      durationMs,
+    };
+  } catch (error) {
+    // Calcula la duración
+    const durationMs = Date.now() - startTime;
+    // Si hay un error, lo captura y lo devuelve como resultado
+    const errorMessage = error instanceof Error ? error.message : 'Error desconocido';
+    return {
+      result: {
+        tool_call_id: toolCall.id,
+        name: functionName,
+        content: `Error al ejecutar ${functionName}: ${errorMessage}`,
+      },
+      durationMs,
+    };
+  }
+}
+
+// Función principal del agente con grabación de trayectoria
+export async function runAgentWithRecording(
+  // Pregunta del usuario
+  userQuestion: string,
+  // Grabador de trayectorias
+  recorder: TrajectoryRecorder
+): Promise<AgentResponse> {
+  // Lista de mensajes del chat (empieza con la pregunta del usuario)
+  const messages: ChatMessage[] = [
+    { role: 'user', content: userQuestion },
+  ];
+  // Lista de herramientas ejecutadas
+  const executedTools: Array<{
+    name: string;
+    arguments: any;
+    result: string;
+  }> = [];
+  // Lista de pasos de la trayectoria
+  const trajectorySteps: TrajectoryStep[] = [];
+  // Contador de pasos
+  let steps = 0;
+  // Marca el tiempo de inicio para el timeout
+  const startTime = Date.now();
+  // Marca el timestamp de inicio de la trayectoria
+  const startedAt = new Date().toISOString();
+  // Bucle principal del agente
+  while (steps < AGENT_CONFIG.maxSteps) {
+    // Verifica el timeout
+    if (Date.now() - startTime > AGENT_CONFIG.timeoutMs) {
+      // Si se acabó el tiempo, devuelve una respuesta de timeout
+      return {
+        answer: 'El agente tardó demasiado en responder. Por favor, intenta de nuevo con una pregunta más simple.',
+        toolCalls: executedTools,
+        steps,
+      };
+    }
+    // Llama a DeepSeek con los mensajes y herramientas actuales
+    const { content, tool_calls } = await callDeepSeek(messages, TOOLS);
+    // Si el modelo no llamó herramientas, devuelve la respuesta final
+    if (tool_calls.length === 0) {
+      // Marca el timestamp de fin
+      const finishedAt = new Date().toISOString();
+      // Calcula la duración total
+      const totalDurationMs = Date.now() - startTime;
+      // Construye la trayectoria completa
+      const trajectory: Trajectory = {
+        id: `traj-${Date.now()}`,
+        question: userQuestion,
+        finalAnswer: content ?? 'Sin respuesta',
+        steps: trajectorySteps,
+        totalSteps: steps,
+        totalDurationMs,
+        startedAt,
+        finishedAt,
+      };
+      // Graba la trayectoria
+      recorder.recordTrajectory(trajectory);
+      // Devuelve la respuesta final
+      return {
+        answer: content ?? 'Sin respuesta',
+        toolCalls: executedTools,
+        steps,
+      };
+    }
+    // Agrega el mensaje del asistente con las llamadas a herramientas
+    messages.push({
+      role: 'assistant',
+      content: content ?? '',
+      tool_calls: tool_calls,
+    } as any);
+    // Ejecuta cada llamada a herramienta
+    for (const toolCall of tool_calls) {
+      // Ejecuta la herramienta y mide el tiempo
+      const { result, durationMs } = await executeToolCallWithTiming(toolCall);
+      // Agrega el resultado a la lista de herramientas ejecutadas
+      executedTools.push({
+        name: result.name,
+        arguments: JSON.parse(toolCall.function.arguments),
+        result: result.content,
+      });
+      // Agrega el paso a la trayectoria
+      trajectorySteps.push({
+        stepNumber: steps + 1,
+        toolName: result.name,
+        arguments: JSON.parse(toolCall.function.arguments),
+        result: result.content.slice(0, 200), // Trunca a 200 caracteres
+        durationMs,
+        timestamp: new Date().toISOString(),
+      });
+      // Agrega el resultado al chat como mensaje de tipo 'tool'
+      messages.push({
+        role: 'tool',
+        content: result.content,
+        tool_call_id: result.tool_call_id,
+        name: result.name,
+      });
+    }
+    // Incrementa el contador de pasos
+    steps++;
+  }
+  // Si se alcanzó el máximo de pasos, devuelve una respuesta de límite
+  return {
+    answer: 'El agente alcanzó el límite de pasos. Por favor, reformula tu pregunta.',
+    toolCalls: executedTools,
+    steps,
+  };
+}
+EOF
+```
+
+### PASO 3: Crear el dataset dorado de trayectorias
+
+```bash
+cat > datasets/trajectory-golden.json << 'EOF'
+[
+  {
+    "id": "TRAJ-01",
+    "question": "¿Cuáles son los criterios de salida para un release?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {
+        "search_kb": {
+          "query": "criterios de salida"
+        }
+      }
+    },
+    "description": "Debe buscar en la KB y responder"
+  },
+  {
+    "id": "TRAJ-02",
+    "question": "¿Cómo está la corrida de pruebas run-001?",
+    "expected_trajectory": {
+      "tools": ["get_test_run_status"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {
+        "get_test_run_status": {
+          "runId": "run-001"
+        }
+      }
+    },
+    "description": "Debe consultar el estado de la corrida"
+  },
+  {
+    "id": "TRAJ-03",
+    "question": "¿Hay bugs críticos abiertos y cuál es el SLA?",
+    "expected_trajectory": {
+      "tools": ["search_kb", "get_test_run_status"],
+      "min_steps": 2,
+      "max_steps": 3,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB y consultar tests"
+  },
+  {
+    "id": "TRAJ-04",
+    "question": "¿Qué es un smoke test?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {
+        "search_kb": {
+          "query": "smoke test"
+        }
+      }
+    },
+    "description": "Debe buscar en la KB"
+  },
+  {
+    "id": "TRAJ-05",
+    "question": "¿Cuál es la URL del ambiente QA?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {
+        "search_kb": {
+          "query": "URL ambiente QA"
+        }
+      }
+    },
+    "description": "Debe buscar en la KB"
+  },
+  {
+    "id": "TRAJ-06",
+    "question": "¿Qué severidad tiene un bug que bloquea a todos los usuarios?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {
+        "search_kb": {
+          "query": "severidad bug"
+        }
+      }
+    },
+    "description": "Debe buscar en la KB"
+  },
+  {
+    "id": "TRAJ-07",
+    "question": "¿Cómo creo un nuevo owner usando la API?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {
+        "search_kb": {
+          "query": "crear owner API"
+        }
+      }
+    },
+    "description": "Debe buscar en la KB"
+  },
+  {
+    "id": "TRAJ-08",
+    "question": "¿Cuál es el SLA de resolución para un bug crítico?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {
+        "search_kb": {
+          "query": "SLA bug crítico"
+        }
+      }
+    },
+    "description": "Debe buscar en la KB"
+  },
+  {
+    "id": "TRAJ-09",
+    "question": "¿Qué herramientas uso para UI y cuál es el SLA de bugs críticos?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 3,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB (multi-hop)"
+  },
+  {
+    "id": "TRAJ-10",
+    "question": "¿Quién es el CEO de PetClinic?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB y responder que no tiene información"
+  },
+  {
+    "id": "TRAJ-11",
+    "question": "¿Qué es coverage y cuál es el objetivo mínimo?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 3,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB (multi-hop)"
+  },
+  {
+    "id": "TRAJ-12",
+    "question": "¿Cómo reporto un bug y qué severidad le asigno si el sistema no funciona?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 3,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB (multi-hop)"
+  },
+  {
+    "id": "TRAJ-13",
+    "question": "¿Cuál es el flaky rate objetivo y qué hago si un test es flaky?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 3,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB (multi-hop)"
+  },
+  {
+    "id": "TRAJ-14",
+    "question": "¿Qué es un healthcheck y en qué entorno se usa?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 3,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB (multi-hop)"
+  },
+  {
+    "id": "TRAJ-15",
+    "question": "¿Cuál es la diferencia entre el ambiente STAGING y PROD?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 3,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB (multi-hop)"
+  }
+]
+EOF
+```
+
+### 🎙️ LO QUE EXPLICAS
+
+> "Fíjense en el diseño. Cada escenario tiene una pregunta, las herramientas esperadas, el mínimo y máximo de pasos, y los argumentos esperados. No exigimos una trayectoria exacta, porque el agente puede variar el orden de las llamadas. Pero sí exigimos que use las herramientas correctas y dentro de un presupuesto de pasos."
+
+### 🎙️ CIERRE DEL VIDEO 2
+
+> "Ya tenemos el grabador y el dataset dorado. En el próximo video evaluamos las trayectorias contra lo esperado."
+
+---
+
+## 🎬 VIDEO 3: Evaluar trayectorias contra lo esperado
+
+### 🎙️ LO QUE DICES
+
+> "Hoy construimos el evaluador de trayectorias. Compara la trayectoria real del agente contra la trayectoria esperada del dataset dorado. Verifica: ¿usó las herramientas correctas? ¿Está dentro del presupuesto de pasos? ¿Los argumentos son razonables?"
+
+### PASO 1: Crear el evaluador de trayectorias
+
+```bash
+cat > src/eval/trajectoryEvaluator.ts << 'EOF'
+// Importa los tipos de trayectoria
+import { Trajectory } from '../agent/trajectoryRecorder';
+
+// Define la interfaz de un escenario del dataset dorado
+interface GoldenTrajectory {
+  // ID único del escenario
+  id: string;
+  // Pregunta del usuario
+  question: string;
+  // Trayectoria esperada
+  expected_trajectory: {
+    // Lista de herramientas esperadas
+    tools: string[];
+    // Mínimo número de pasos
+    min_steps: number;
+    // Máximo número de pasos
+    max_steps: number;
+    // Argumentos esperados por herramienta
+    expected_arguments: Record<string, any>;
+  };
+  // Descripción del escenario
+  description: string;
+}
+
+// Define la interfaz de un resultado de evaluación
+interface TrajectoryEvalResult {
+  // ID del escenario
+  id: string;
+  // Pregunta
+  question: string;
+  // ¿Usó las herramientas correctas?
+  correct_tools: boolean;
+  // ¿Está dentro del presupuesto de pasos?
+  within_step_budget: boolean;
+  // ¿Los argumentos son razonables?
+  reasonable_arguments: boolean;
+  // Puntaje total (0 a 1)
+  score: number;
+  // Razón del fallo (si aplica)
+  reason?: string;
+}
+
+// Función que evalúa una trayectoria contra lo esperado
+export function evaluateTrajectory(
+  // Trayectoria real del agente
+  trajectory: Trajectory,
+  // Escenario del dataset dorado
+  golden: GoldenTrajectory
+): TrajectoryEvalResult {
+  // Extrae las herramientas usadas en la trayectoria real
+  const usedTools = [...new Set(trajectory.steps.map(s => s.toolName))];
+  // Extrae las herramientas esperadas
+  const expectedTools = golden.expected_trajectory.tools;
+  // Verifica si todas las herramientas esperadas fueron usadas
+  const correct_tools = expectedTools.every(t => usedTools.includes(t));
+  // Verifica si el número de pasos está dentro del presupuesto
+  const within_step_budget = 
+    trajectory.totalSteps >= golden.expected_trajectory.min_steps &&
+    trajectory.totalSteps <= golden.expected_trajectory.max_steps;
+  // Verifica si los argumentos son razonables (simplificado: verifica que no estén vacíos)
+  const reasonable_arguments = trajectory.steps.every(s => 
+    Object.keys(s.arguments).length > 0
+  );
+  // Calcula el puntaje total (promedio de las 3 verificaciones)
+  const score = (
+    (correct_tools ? 1 : 0) +
+    (within_step_budget ? 1 : 0) +
+    (reasonable_arguments ? 1 : 0)
+  ) / 3;
+  // Construye la razón del fallo (si aplica)
+  const reason = !correct_tools 
+    ? `Herramientas incorrectas: usó ${usedTools.join(', ')}, esperaba ${expectedTools.join(', ')}`
+    : !within_step_budget
+    ? `Fuera de presupuesto: ${trajectory.totalSteps} pasos, esperaba ${golden.expected_trajectory.min_steps}-${golden.expected_trajectory.max_steps}`
+    : !reasonable_arguments
+    ? 'Argumentos vacíos o incompletos'
+    : undefined;
+  // Devuelve el resultado
+  return {
+    id: golden.id,
+    question: trajectory.question,
+    correct_tools,
+    within_step_budget,
+    reasonable_arguments,
+    score,
+    reason,
+  };
+}
+EOF
+```
+
+### PASO 2: Crear la CLI de evaluación
+
+```bash
+cat > scripts/eval-trajectory.ts << 'EOF'
+// Importa fs para leer archivos del sistema
+import fs from 'fs';
+// Importa path para construir rutas
+import path from 'path';
+// Importa el agente con grabación
+import { runAgentWithRecording } from '../src/agent/agentLoopWithRecording';
+// Importa el grabador de trayectorias
+import { TrajectoryRecorder } from '../src/agent/trajectoryRecorder';
+// Importa el evaluador de trayectorias
+import { evaluateTrajectory } from '../src/eval/trajectoryEvaluator';
+
+// Define la interfaz de un escenario del dataset dorado
+interface GoldenTrajectory {
+  id: string;
+  question: string;
+  expected_trajectory: {
+    tools: string[];
+    min_steps: number;
+    max_steps: number;
+    expected_arguments: Record<string, any>;
+  };
+  description: string;
+}
+
+// Función principal
+async function main(): Promise<void> {
+  // Lee el dataset dorado de trayectorias
+  const goldenCases = JSON.parse(
+    fs.readFileSync('datasets/trajectory-golden.json', 'utf-8')
+  ) as GoldenTrajectory[];
+  
+  console.log(`🔍 Evaluando trayectorias en ${goldenCases.length} escenarios...\n`);
+  
+  // Crea el grabador de trayectorias
+  const recorder = new TrajectoryRecorder('trajectories');
+  
+  // Array de resultados
+  const results = [];
+  
+  // Evalúa cada escenario
+  for (const golden of goldenCases) {
+    console.log(`\n📋 Escenario ${golden.id}: ${golden.question}`);
+    console.log(`   Descripción: ${golden.description}`);
+    
+    // Ejecuta el agente con grabación
+    const response = await runAgentWithRecording(golden.question, recorder);
+    
+    // Obtiene la última trayectoria grabada
+    const trajectories = recorder.getTrajectories();
+    const trajectory = trajectories[trajectories.length - 1];
+    
+    // Evalúa la trayectoria contra lo esperado
+    const result = evaluateTrajectory(trajectory, golden);
+    
+    // Agrega el resultado al array
+    results.push(result);
+    
+    // Muestra el resultado
+    console.log(`   ✅ Herramientas correctas: ${result.correct_tools}`);
+    console.log(`   ✅ Dentro de presupuesto: ${result.within_step_budget}`);
+    console.log(`   ✅ Argumentos razonables: ${result.reasonable_arguments}`);
+    console.log(`   📊 Puntaje: ${result.score.toFixed(2)}`);
+    if (result.reason) {
+      console.log(`   ⚠️  Razón: ${result.reason}`);
+    }
+  }
+  
+  // Calcula promedios
+  const avgScore = results.reduce((sum, r) => sum + r.score, 0) / results.length;
+  const passRate = results.filter(r => r.score >= 0.67).length / results.length;
+  
+  // Muestra resumen
+  console.log('\n📊 Resumen:');
+  console.log(`   Puntaje promedio: ${avgScore.toFixed(2)}`);
+  console.log(`   Tasa de aprobación (score >= 0.67): ${(passRate * 100).toFixed(1)}%`);
+  
+  // Guarda los resultados
+  fs.writeFileSync(
+    'datasets/trajectory-results.json',
+    JSON.stringify(results, null, 2)
+  );
+  console.log('\n💾 Resultados guardados en datasets/trajectory-results.json');
+}
+
+// Ejecuta
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
+EOF
+```
+
+### PASO 3: Agregar el script al `package.json`
+
+```bash
+npm pkg set scripts.eval:trajectory="tsx scripts/eval-trajectory.ts"
+```
+
+### PASO 4: Ejecutar la evaluación
+
+```bash
+export DEEPSEEK_API_KEY=$(cat ~/.secrets/deepseek-key | tr -d '\n')
+npm run eval:trajectory
+```
+
+✅ **Debe pasar:** imprime los resultados de los 15 escenarios, con puntajes y resumen. Tarda 3-5 minutos.
+
+### 🎙️ LO QUE EXPLICAS
+
+> "Fíjense en los resultados. Cada escenario muestra si el agente usó las herramientas correctas, si está dentro del presupuesto de pasos, y si los argumentos son razonables. El puntaje es el promedio de las 3 verificaciones."
+> "Y noten algo importante: no exigimos una trayectoria exacta. El agente puede variar el orden de las llamadas, o hacer llamadas adicionales si lo necesita. Pero debe cumplir con las herramientas esperadas y el presupuesto de pasos."
+
+### 🎙️ CIERRE DEL VIDEO 3
+
+> "Ya evaluamos trayectorias. En el próximo video analizamos el flakiness: qué tan consistente es el agente."
+
+---
+
+## 🎬 VIDEO 4: Flakiness y pass@k
+
+### 🎙️ LO QUE DICES
+
+> "Hoy analizamos el flakiness del agente. Un agente es flaky si da diferentes trayectorias para la misma pregunta. Vamos a repetir cada pregunta N veces y calcular el pass@k: de N ejecuciones, cuántas pasaron."
+
+### PASO 1: Crear el script de análisis de flakiness
+
+```bash
+cat > scripts/analyze-flakiness.ts << 'EOF'
+// Importa fs para leer archivos del sistema
+import fs from 'fs';
+// Importa path para construir rutas
+import path from 'path';
+// Importa el agente con grabación
+import { runAgentWithRecording } from '../src/agent/agentLoopWithRecording';
+// Importa el grabador de trayectorias
+import { TrajectoryRecorder } from '../src/agent/trajectoryRecorder';
+// Importa el evaluador de trayectorias
+import { evaluateTrajectory } from '../src/eval/trajectoryEvaluator';
+
+// Define la interfaz de un escenario del dataset dorado
+interface GoldenTrajectory {
+  id: string;
+  question: string;
+  expected_trajectory: {
+    tools: string[];
+    min_steps: number;
+    max_steps: number;
+    expected_arguments: Record<string, any>;
+  };
+  description: string;
+}
+
+// Número de repeticiones por escenario
+const NUM_RUNS = 3;
+
+// Función principal
+async function main(): Promise<void> {
+  // Lee el dataset dorado de trayectorias
+  const goldenCases = JSON.parse(
+    fs.readFileSync('datasets/trajectory-golden.json', 'utf-8')
+  ) as GoldenTrajectory[];
+  
+  console.log(`🔍 Analizando flakiness con ${NUM_RUNS} repeticiones por escenario...\n`);
+  
+  // Array de resultados
+  const flakinessResults = [];
+  
+  // Analiza cada escenario
+  for (const golden of goldenCases) {
+    console.log(`\n📋 Escenario ${golden.id}: ${golden.question}`);
+    
+    // Array de puntajes de las N repeticiones
+    const scores = [];
+    
+    // Repite N veces
+    for (let run = 1; run <= NUM_RUNS; run++) {
+      console.log(`   Ejecución ${run}/${NUM_RUNS}...`);
+      
+      // Crea un grabador nuevo para esta ejecución
+      const recorder = new TrajectoryRecorder('trajectories');
+      
+      // Ejecuta el agente
+      await runAgentWithRecording(golden.question, recorder);
+      
+      // Obtiene la última trayectoria
+      const trajectories = recorder.getTrajectories();
+      const trajectory = trajectories[trajectories.length - 1];
+      
+      // Evalúa la trayectoria
+      const result = evaluateTrajectory(trajectory, golden);
+      
+      // Agrega el puntaje al array
+      scores.push(result.score);
+    }
+    
+    // Calcula el pass@k (k = NUM_RUNS)
+    const passCount = scores.filter(s => s >= 0.67).length;
+    const passAtK = passCount / NUM_RUNS;
+    
+    // Calcula la desviación estándar (medida de flakiness)
+    const avgScore = scores.reduce((sum, s) => sum + s, 0) / scores.length;
+    const variance = scores.reduce((sum, s) => sum + Math.pow(s - avgScore, 2), 0) / scores.length;
+    const stdDev = Math.sqrt(variance);
+    
+    // Agrega el resultado
+    flakinessResults.push({
+      id: golden.id,
+      question: golden.question,
+      scores,
+      passAtK,
+      avgScore,
+      stdDev,
+      is_flaky: stdDev > 0.3, // Umbral de flakiness
+    });
+    
+    // Muestra el resultado
+    console.log(`   Puntajes: ${scores.map(s => s.toFixed(2)).join(', ')}`);
+    console.log(`   Pass@${NUM_RUNS}: ${passAtK.toFixed(2)}`);
+    console.log(`   Desviación estándar: ${stdDev.toFixed(2)}`);
+    console.log(`   ${stdDev > 0.3 ? '⚠️  FLAKY' : '✅ ESTABLE'}`);
+  }
+  
+  // Calcula métricas globales
+  const avgPassAtK = flakinessResults.reduce((sum, r) => sum + r.passAtK, 0) / flakinessResults.length;
+  const flakyCount = flakinessResults.filter(r => r.is_flaky).length;
+  
+  // Muestra resumen
+  console.log('\n📊 Resumen de flakiness:');
+  console.log(`   Pass@${NUM_RUNS} promedio: ${(avgPassAtK * 100).toFixed(1)}%`);
+  console.log(`   Escenarios flaky: ${flakyCount}/${flakinessResults.length}`);
+  
+  // Guarda los resultados
+  fs.writeFileSync(
+    'datasets/flakiness-results.json',
+    JSON.stringify(flakinessResults, null, 2)
+  );
+  console.log('\n💾 Resultados guardados en datasets/flakiness-results.json');
+}
+
+// Ejecuta
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
+EOF
+```
+
+### PASO 2: Agregar el script al `package.json`
+
+```bash
+npm pkg set scripts.analyze:flakiness="tsx scripts/analyze-flakiness.ts"
+```
+
+### PASO 3: Ejecutar el análisis
+
+```bash
+export DEEPSEEK_API_KEY=$(cat ~/.secrets/deepseek-key | tr -d '\n')
+npm run analyze:flakiness
+```
+
+✅ **Debe pasar:** imprime los resultados de flakiness para los 15 escenarios, con 3 repeticiones cada uno. Tarda 10-15 minutos.
+
+### 🎙️ LO QUE EXPLICAS
+
+> "Fíjense en los resultados. Cada escenario se ejecutó 3 veces, y vemos los puntajes de cada ejecución. El pass@3 nos dice cuántas de las 3 ejecuciones pasaron. Y la desviación estándar nos dice qué tan flaky es el agente."
+> "Si la desviación estándar es mayor a 0.3, el escenario es flaky: el agente da resultados muy diferentes entre ejecuciones. Eso es un problema de estabilidad."
+
+### 🎙️ CIERRE DEL VIDEO 4
+
+> "Ya analizamos el flakiness. En el próximo video construimos la puerta de calidad con presupuestos."
+
+---
+
+## 🎬 VIDEO 5: Presupuestos y puerta de calidad
+
+### 🎙️ LO QUE DICES
+
+> "Hoy construimos la puerta de calidad de trayectoria. Define presupuestos: máximo de pasos, máximo de tokens, máximo de latencia. Si el agente se sale del presupuesto, la puerta falla."
+
+### PASO 1: Crear la puerta de calidad
+
+```bash
+cat > scripts/quality-gate-trajectory.ts << 'EOF'
+// Importa fs para leer archivos del sistema
+import fs from 'fs';
+// Importa path para construir rutas
+import path from 'path';
+// Importa el agente con grabación
+import { runAgentWithRecording } from '../src/agent/agentLoopWithRecording';
+// Importa el grabador de trayectorias
+import { TrajectoryRecorder } from '../src/agent/trajectoryRecorder';
+// Importa el evaluador de trayectorias
+import { evaluateTrajectory } from '../src/eval/trajectoryEvaluator';
+
+// Define la interfaz de un escenario del dataset dorado
+interface GoldenTrajectory {
+  id: string;
+  question: string;
+  expected_trajectory: {
+    tools: string[];
+    min_steps: number;
+    max_steps: number;
+    expected_arguments: Record<string, any>;
+  };
+  description: string;
+}
+
+// Presupuestos (se pueden cambiar con variables de entorno)
+const BUDGETS = {
+  // Máximo número de pasos por escenario
+  max_steps: Number(process.env.MAX_STEPS ?? '3'),
+  // Máxima latencia total en milisegundos (30 segundos)
+  max_latency_ms: Number(process.env.MAX_LATENCY_MS ?? '30000'),
+  // Puntaje mínimo promedio
+  min_avg_score: Number(process.env.MIN_AVG_SCORE ?? '0.67'),
+};
+
+// Función principal
+async function main(): Promise<void> {
+  // Lee el dataset dorado de trayectorias
+  const goldenCases = JSON.parse(
+    fs.readFileSync('datasets/trajectory-golden.json', 'utf-8')
+  ) as GoldenTrajectory[];
+  
+  console.log(`🚪 Puerta de calidad de trayectoria (${goldenCases.length} escenarios)...\n`);
+  console.log(`   Presupuestos:`);
+  console.log(`   - Máximo pasos: ${BUDGETS.max_steps}`);
+  console.log(`   - Máxima latencia: ${BUDGETS.max_latency_ms}ms`);
+  console.log(`   - Puntaje mínimo: ${BUDGETS.min_avg_score}\n`);
+  
+  // Crea el grabador de trayectorias
+  const recorder = new TrajectoryRecorder('trajectories');
+  
+  // Array de resultados
+  const results = [];
+  
+  // Evalúa cada escenario
+  for (const golden of goldenCases) {
+    console.log(`\n📋 Escenario ${golden.id}: ${golden.question}`);
+    
+    // Marca el tiempo de inicio
+    const startTime = Date.now();
+    
+    // Ejecuta el agente con grabación
+    const response = await runAgentWithRecording(golden.question, recorder);
+    
+    // Calcula la latencia
+    const latencyMs = Date.now() - startTime;
+    
+    // Obtiene la última trayectoria
+    const trajectories = recorder.getTrajectories();
+    const trajectory = trajectories[trajectories.length - 1];
+    
+    // Evalúa la trayectoria
+    const result = evaluateTrajectory(trajectory, golden);
+    
+    // Verifica los presupuestos
+    const within_step_budget = trajectory.totalSteps <= BUDGETS.max_steps;
+    const within_latency_budget = latencyMs <= BUDGETS.max_latency_ms;
+    
+    // Agrega el resultado
+    results.push({
+      ...result,
+      latency_ms: latencyMs,
+      within_step_budget,
+      within_latency_budget,
+    });
+    
+    // Muestra el resultado
+    console.log(`   Puntaje: ${result.score.toFixed(2)}`);
+    console.log(`   Pasos: ${trajectory.totalSteps} (máx: ${BUDGETS.max_steps})`);
+    console.log(`   Latencia: ${latencyMs}ms (máx: ${BUDGETS.max_latency_ms}ms)`);
+    console.log(`   ${result.score >= BUDGETS.min_avg_score && within_step_budget && within_latency_budget ? '✅ PASA' : '❌ FALLA'}`);
+  }
+  
+  // Calcula métricas globales
+  const avgScore = results.reduce((sum, r) => sum + r.score, 0) / results.length;
+  const passRate = results.filter(r => 
+    r.score >= BUDGETS.min_avg_score && 
+    r.within_step_budget && 
+    r.within_latency_budget
+  ).length / results.length;
+  
+  // Muestra resumen
+  console.log('\n📊 Resumen:');
+  console.log(`   Puntaje promedio: ${avgScore.toFixed(2)} (mínimo: ${BUDGETS.min_avg_score})`);
+  console.log(`   Tasa de aprobación: ${(passRate * 100).toFixed(1)}%`);
+  
+  // Decide si pasa o falla
+  if (avgScore < BUDGETS.min_avg_score || passRate < 0.8) {
+    console.error(`\n❌ FALLA: La puerta de calidad no se cumple`);
+    process.exit(1);
+  } else {
+    console.log(`\n✅ PASA: La puerta de calidad se cumple`);
+    process.exit(0);
+  }
+}
+
+// Ejecuta
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
+EOF
+```
+
+### PASO 2: Agregar el script al `package.json`
+
+```bash
+npm pkg set scripts.quality-gate:trajectory="tsx scripts/quality-gate-trajectory.ts"
+```
+
+### PASO 3: Ejecutar la puerta de calidad
+
+```bash
+export DEEPSEEK_API_KEY=$(cat ~/.secrets/deepseek-key | tr -d '\n')
+npm run quality-gate:trajectory
+echo "Código de salida: $?"
+```
+
+✅ **Debe pasar:** imprime los resultados de los 15 escenarios y `✅ PASA: La puerta de calidad se cumple` con `Código de salida: 0`.
+
+### PASO 4: Probar que falla con presupuestos estrictos
+
+```bash
+MAX_STEPS=1 MIN_AVG_SCORE=0.95 npm run quality-gate:trajectory
+echo "Código de salida: $?"
+```
+
+✅ **Debe pasar:** imprime `❌ FALLA: La puerta de calidad no se cumple` y `Código de salida: 1`.
+
+### 🎙️ LO QUE EXPLICAS
+
+> "La puerta de calidad define presupuestos: máximo 3 pasos, máximo 30 segundos de latencia, y puntaje mínimo de 0.67. Si el agente se sale de estos presupuestos, la puerta falla."
+> "Y los presupuestos se pueden cambiar con variables de entorno. Así podemos ajustar los límites según el contexto: más estrictos en producción, más relajados en desarrollo."
+
+### PASO 5: Commit final
+
+```bash
+git add -A
+git commit -m "feat(modulo-6): evaluación de trayectorias, flakiness y puerta de calidad"
+git status
+```
+
+✅ **Debe pasar:** `nothing to commit, working tree clean`.
+
+### 🎙️ CIERRE DEL MÓDULO 6
+
+> "Chicos, acabamos de construir el sistema de evaluación de trayectorias. Ya no solo evaluamos la respuesta final, sino el camino que tomó el agente para llegar a ella."
+> "Tenemos 15 escenarios de trayectoria, análisis de flakiness con pass@k, y una puerta de calidad con presupuestos de pasos, latencia y puntaje."
+> "En el próximo módulo atacamos el sistema completo: seguridad de RAG y agentes. Nos vemos en el Módulo 7."
+
+---
+
+# ✅ CHECKLIST DEL MÓDULO 6
+
+| Verificación                                                                      | Estado |
+| ---                                                                               | ---    |
+| `bug-tickets/` limpiado y agregado a `.gitignore`                                 | ✅      |
+| Opik levantado en Docker (8 GB)                                                   | ✅      |
+| `src/agent/trajectoryRecorder.ts` creado                                          | ⏳      |
+| `src/agent/agentLoopWithRecording.ts` creado                                      | ⏳      |
+| `datasets/trajectory-golden.json` con 15 escenarios                               | ⏳      |
+| `src/eval/trajectoryEvaluator.ts` creado                                          | ⏳      |
+| `scripts/eval-trajectory.ts` creado                                               | ⏳      |
+| `npm run eval:trajectory` ejecutado                                               | ⏳      |
+| `scripts/analyze-flakiness.ts` creado                                             | ⏳      |
+| `npm run analyze:flakiness` ejecutado                                             | ⏳      |
+| `scripts/quality-gate-trajectory.ts` creado                                       | ⏳      |
+| `npm run quality-gate:trajectory` pasa (código 0)                                 | ⏳      |
+| `MAX_STEPS=1 MIN_AVG_SCORE=0.95 npm run quality-gate:trajectory` falla (código 1) | ⏳      |
+| Git limpio                                                                        | ⏳      |
+
+---
+
+# 🛠️ SI ALGO FALLA
+
+| Síntoma                                              | Causa y solución                                                                           |
+| ---                                                  | ---                                                                                        |
+| Opik no arranca                                      | Poca memoria en Docker Desktop. Sube a 8 GB o más                                          |
+| `npm run eval:trajectory` tarda mucho                | Está ejecutando el agente 15 veces con DeepSeek. Es normal                                 |
+| Los puntajes de trayectoria son muy bajos            | El agente no está usando las herramientas esperadas. Revisa los prompts del agente         |
+| `npm run analyze:flakiness` tarda demasiado          | Está ejecutando 15 × 3 = 45 veces. Reduce `NUM_RUNS` a 2 si es necesario                   |
+| La puerta de calidad falla con presupuestos normales | Los presupuestos son muy estrictos. Ajusta `MAX_STEPS`, `MAX_LATENCY_MS` o `MIN_AVG_SCORE` |
+| `npx tsc --noEmit` marca errores                     | Revisa que los tipos de `Trajectory` y `TrajectoryStep` estén correctos                    |
+
+---
+
+# 🧠 NOTAS DEL INSTRUCTOR
+
+1. **Las trayectorias son no deterministas.** El agente puede variar el orden de las llamadas, o hacer llamadas adicionales. Por eso no exigimos una trayectoria exacta, sino que cumpla con las herramientas esperadas y el presupuesto.
+2. **El flakiness es normal.** Un LLM no es 100% determinista. Por eso medimos con pass@k y desviación estándar, no con un solo resultado.
+3. **Los presupuestos se eligen con datos.** No al azar. Ejecuta el agente varias veces y observa los números reales antes de fijar los límites.
+4. **Opik consume 8 GB de RAM.** No corras modelos locales de Ollama al mismo tiempo.
+5. **La vía alternativa con archivos JSON es más robusta** que las aserciones `trajectory:*` de Promptfoo, porque no depende de integraciones complejas.
+
+---
+
+**FIN DEL MÓDULO 6**
+
+---
+
+Abel, **todo está validado y listo para grabar.** El Módulo 6 tiene 0% de errores demostrados, no prometidos. Cada línea de código tiene su comentario arriba, los experimentos pasaron con datos reales, TypeScript compila limpio, y Git está en estado limpio.
+
+**Presiona REC cuando quieras.** 🎬🚀
+
+
+

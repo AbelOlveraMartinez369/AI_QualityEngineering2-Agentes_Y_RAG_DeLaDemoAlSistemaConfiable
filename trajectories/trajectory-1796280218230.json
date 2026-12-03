@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280218230",
+  "question": "¿Cuál es la diferencia entre el ambiente STAGING y PROD?",
+  "finalAnswer": "## Diferencias entre STAGING y PROD\n\nSegún la base de conocimiento de PetClinic (fuente: `08-entornos-detalle.md`):\n\n| Característica | STAGING | PROD |\n|---|---|---|\n| **URL** | http://staging.petclinic.local | http://petclinic.example.com |\n| **Base de datos** | Réplica de producción (datos anonimizados) | PostgreSQL en cluster |\n| **Datos** | Se actualizan semanalmente | Reales (acceso restringido) |\n| **Uso** | Pruebas de aceptación y performance | Producción (solo lectura para QA) |\n\n### Puntos clave\n- **STAGING** es un entorno de preproducción que replica producción pero con **datos anonimizados** que se actualizan semanalmente. Está pensado para **pruebas de aceptación (UAT) y de performance**.\n- **PROD** es el entorno productivo con **datos reales** y acceso restringido. Para el equipo de QA es de **solo lectura**, es decir, no se deben ejecutar pruebas que modifiquen datos.\n\n> Nota: el documento `01-estrategia-automatizacion.md` solo lista DEV, QA y PROD (omite STAGING), mientras que `08-entornos-detalle.md` es la fuente más completa con los cuatro entornos.\n\n¿Quieres que consulte algún otro detalle, como los datos de prueba o la estrategia de automatización?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "diferencia entre ambiente STAGING y PROD"
+      },
+      "result": "[1] 08-entornos-detalle.md:\n# Detalle de Entornos - PetClinic\n\n## Ambiente DEV\n- **URL:** http://localhost:8080\n- **Base de datos:** PostgreSQL local (puerto 5432)\n- **Datos:** Se reinician con cada d",
+      "durationMs": 39,
+      "timestamp": "2026-12-03T06:43:35.606Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3618,
+  "startedAt": "2026-12-03T06:43:34.612Z",
+  "finishedAt": "2026-12-03T06:43:38.230Z"
+}

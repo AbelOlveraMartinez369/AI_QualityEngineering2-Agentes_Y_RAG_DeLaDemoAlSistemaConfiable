@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280814544",
+  "question": "¿Cuál es el flaky rate objetivo y qué hago si un test es flaky?",
+  "finalAnswer": "## Flaky Rate objetivo\n\nSegún la base de conocimiento, el **objetivo de Flaky Rate es <2%** — es decir, el porcentaje de tests que fallan intermitentemente debe mantenerse por debajo del 2%. *(Fuente: `10-metricas-calidad.md`)*\n\n## Qué hacer si un test es flaky\n\nEl FAQ interno de QA describe el proceso cuando un test falla en CI *(Fuente: `05-faq-qa.md`)*:\n\n1. **Revisa el log de ejecución** en GitHub Actions.\n2. **Reproduce el fallo localmente** con `npm run test:ui`.\n3. **Si el fallo es real**, crea un bug ticket.\n4. **Si es un test flaky**, márcalo con `@flaky` y notifícalo al equipo.\n\n---\n\n💡 Si quieres, puedo ayudarte a crear el bug ticket en caso de que el fallo sea real, o revisar el estado de alguna corrida de pruebas específica. Solo dime el `runId` (por ejemplo, `run-001`).",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "flaky rate objetivo tests flaky qué hacer"
+      },
+      "result": "[1] 10-metricas-calidad.md:\n# Métricas de Calidad - PetClinic\n\n## Métricas de Tests\n\n### Tasa de Pasos (Pass Rate)\nPorcentaje de tests que pasan en una ejecución. Objetivo: >95%.\n\n### Tiempo de Ejecuc",
+      "durationMs": 27,
+      "timestamp": "2026-12-03T06:53:32.794Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 2596,
+  "startedAt": "2026-12-03T06:53:31.948Z",
+  "finishedAt": "2026-12-03T06:53:34.544Z"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280708515",
+  "question": "¿Qué es coverage y cuál es el objetivo mínimo?",
+  "finalAnswer": "## Coverage (Cobertura)\n\n**Definición:** Según el glosario de QA de PetClinic, coverage es la métrica que indica **qué porcentaje del código se ejecuta durante las pruebas**. Es importante notar que una cobertura alta **no garantiza que las pruebas sean buenas** (fuente: `06-glosario-qa.md`).\n\n**Objetivo mínimo:** **>80%** (fuente: `10-metricas-calidad.md`).\n\n### Matices importantes\n\nLa documentación establece el objetivo de cobertura con dos enfoques complementarios:\n\n1. **Métricas de Calidad** (`10-metricas-calidad.md`): Coverage objetivo **>80%** del código ejecutado durante las pruebas.\n2. **Estrategia de Automatización** (`01-estrategia-automatizacion.md`): Como criterio de salida, se exige una **cobertura mínima del 80% en flujos críticos**, además de que todos los tests pasen en CI/CD y el tiempo de ejecución sea menor a 15 minutos.\n\nEn resumen: el umbral es **80%**, y conviene priorizar que ese 80% cubra especialmente los **flujos críticos** del sistema.\n\n¿Quieres que revise el coverage real de alguna corrida de pruebas específica?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "coverage objetivo mínimo de cobertura"
+      },
+      "result": "[1] 10-metricas-calidad.md:\n# Métricas de Calidad - PetClinic\n\n## Métricas de Tests\n\n### Tasa de Pasos (Pass Rate)\nPorcentaje de tests que pasan en una ejecución. Objetivo: >95%.\n\n### Tiempo de Ejecuc",
+      "durationMs": 36,
+      "timestamp": "2026-12-03T06:51:46.228Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3163,
+  "startedAt": "2026-12-03T06:51:45.352Z",
+  "finishedAt": "2026-12-03T06:51:48.515Z"
+}

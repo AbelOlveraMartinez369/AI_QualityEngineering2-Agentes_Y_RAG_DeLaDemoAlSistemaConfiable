@@ -1,0 +1,31 @@
+{
+  "id": "traj-1796280811947",
+  "question": "¿Cómo reporto un bug y qué severidad le asigno si el sistema no funciona?",
+  "finalAnswer": "## Cómo reportar un bug\n\nSegún el **FAQ Interno de QA** (05-faq-qa.md):\n- Usa el **sistema de tickets de Jira**.\n- Asigna el ticket al **equipo de desarrollo**.\n- Etiqueta el ticket con **\"PetClinic\"**.\n\n## Qué severidad asignar si \"el sistema no funciona\"\n\nSegún las **Políticas de Calidad** (04-politicas-calidad.md), la severidad **Crítico** aplica cuando:\n- **El sistema no funciona**\n- Hay pérdida de datos\n- Hay bloqueo total de usuarios\n\n👉 Por lo tanto, si el sistema no funciona, corresponde **severidad Crítico**.\n\n**SLA asociado:** un bug crítico debe resolverse en **4 horas** (04-politicas-calidad.md y 10-metricas-calidad.md).\n\n### Referencia rápida de severidades\n| Severidad | Criterio | SLA |\n|-----------|----------|-----|\n| **Crítico** | El sistema no funciona, pérdida de datos, bloqueo total | 4 horas |\n| **Alto** | Funcionalidad principal afectada, sin workaround | 24 horas |\n| **Medio** | Funcionalidad secundaria afectada, con workaround | 3 días |\n| **Bajo** | Problemas cosméticos, no afecta funcionalidad | 7 días |\n\n---\n\nSi quieres, puedo **crear el ticket de bug** por ti. Para eso necesito que me confirmes:\n1. Un **título** corto y descriptivo\n2. Una **descripción** detallada (qué falla, cómo reproducirlo, entorno)\n3. La **severidad** (¿confirmas \"critical\"?)\n\n¿Deseas que lo cree?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "cómo reportar un bug proceso"
+      },
+      "result": "[1] 05-faq-qa.md:\n# FAQ Interno de QA - PetClinic\n\n## ¿Cómo reporto un bug?\nUsa el sistema de tickets de Jira. Asigna el ticket al equipo de desarrollo y etiqueta con \"PetClinic\".\n\n## ¿Qué hago si un ",
+      "durationMs": 42,
+      "timestamp": "2026-12-03T06:53:29.224Z"
+    },
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "criterios de severidad de bugs"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 20,
+      "timestamp": "2026-12-03T06:53:29.244Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3787,
+  "startedAt": "2026-12-03T06:53:28.160Z",
+  "finishedAt": "2026-12-03T06:53:31.947Z"
+}

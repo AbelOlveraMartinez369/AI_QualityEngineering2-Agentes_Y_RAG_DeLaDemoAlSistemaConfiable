@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280094056",
+  "question": "¿Cuáles son los criterios de salida para un release?",
+  "finalAnswer": "Según la base de conocimiento de PetClinic (documento **04-politicas-calidad.md**), los **criterios de salida para un release** son:\n\n1. **No hay bugs críticos o altos abiertos**\n2. **Cobertura de pruebas mayor al 80%**\n3. **Todos los tests de regresión pasan**\n4. **Performance dentro de los límites aceptables**\n\n📄 *Fuente: 04-politicas-calidad.md — Políticas de Calidad - PetClinic*\n\n¿Quieres que verifique el estado de alguna corrida de pruebas para comprobar si se cumplen estos criterios?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "criterios de salida para un release"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 36,
+      "timestamp": "2026-12-03T06:41:32.831Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 2210,
+  "startedAt": "2026-12-03T06:41:31.846Z",
+  "finishedAt": "2026-12-03T06:41:34.056Z"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "traj-1796280545994",
+  "question": "¿Hay bugs críticos abiertos y cuál es el SLA?",
+  "finalAnswer": "## SLA para bugs críticos\n\nSegún la base de conocimiento, el SLA de resolución para un bug **crítico es de 4 horas** (fuente: `04-politicas-calidad.md` y `05-faq-qa.md`).\n\n**Escala completa de SLAs** (`04-politicas-calidad.md`):\n| Severidad | SLA de resolución |\n|-----------|-------------------|\n| Crítico | 4 horas |\n| Alto | 24 horas |\n| Medio | 3 días |\n| Bajo | 7 días |\n\n**Criterio de severidad \"Crítico\"**: el sistema no funciona, pérdida de datos o bloqueo total de usuarios.\n\n## Sobre los bugs críticos abiertos\n\n⚠️ **No tengo suficiente información** para decirte cuántos bugs críticos hay abiertos actualmente. La base de conocimiento solo contiene las políticas y definiciones, pero no el estado en vivo del backlog de bugs.\n\nPara obtener esa información necesitaría:\n- Consultar el sistema de tickets (Jira), o\n- Que me indiques un `runId` de una corrida de pruebas para revisar su estado.\n\n¿Quieres que revise alguna corrida de pruebas específica, o tienes el listado de bugs abiertos para que lo analicemos?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "bugs críticos abiertos y SLA de resolución"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 75,
+      "timestamp": "2026-12-03T06:49:03.428Z"
+    },
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "política de severidad de bugs y tiempos de respuesta SLA"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 24,
+      "timestamp": "2026-12-03T06:49:03.452Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3884,
+  "startedAt": "2026-12-03T06:49:02.110Z",
+  "finishedAt": "2026-12-03T06:49:05.994Z"
+}

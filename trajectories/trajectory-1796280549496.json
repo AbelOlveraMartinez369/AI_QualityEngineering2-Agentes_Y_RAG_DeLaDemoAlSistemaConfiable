@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280549496",
+  "question": "¿Qué es un smoke test?",
+  "finalAnswer": "## Smoke Test\n\nSegún el **Glosario de QA de PetClinic** (documento `06-glosario-qa.md`):\n\n> **Smoke Test:** Prueba rápida que verifica que las funciones críticas de una versión funcionan antes de hacer pruebas más profundas.\n\n### En otras palabras\nEs una verificación \"de humo\" —rápida y superficial— que responde a la pregunta: *¿la build es lo suficientemente estable como para invertir tiempo en probarla a fondo?* Si el smoke test falla, se rechaza la versión sin continuar con la suite completa.\n\n### Términos relacionados en la KB\n- **Regression Test:** se ejecuta después de un cambio para verificar que lo que ya funcionaba sigue funcionando.\n- **Healthcheck:** verificación periódica de Docker Compose para confirmar que un contenedor está saludable (concepto análogo, pero a nivel de infraestructura).\n\n**Fuente:** `06-glosario-qa.md` — Glosario de QA de PetClinic.\n\n¿Quieres que busque si PetClinic tiene un conjunto de smoke tests definido o cómo se ejecutan en el pipeline?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "¿Qué es un smoke test?"
+      },
+      "result": "[1] 06-glosario-qa.md:\n# Glosario de QA - PetClinic\n\n## Términos Técnicos\n\n### Smoke Test\nPrueba rápida que verifica que las funciones críticas de una versión funcionan antes de hacer pruebas más prof",
+      "durationMs": 43,
+      "timestamp": "2026-12-03T06:49:06.744Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3501,
+  "startedAt": "2026-12-03T06:49:05.995Z",
+  "finishedAt": "2026-12-03T06:49:09.496Z"
+}

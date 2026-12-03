@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280721015",
+  "question": "¿Cuál es la diferencia entre el ambiente STAGING y PROD?",
+  "finalAnswer": "## Diferencias entre STAGING y PROD\n\nSegún la base de conocimiento ([08-entornos-detalle.md](08-entornos-detalle.md)):\n\n| Característica | STAGING | PROD |\n|---|---|---|\n| **URL** | http://staging.petclinic.local | http://petclinic.example.com |\n| **Base de datos** | Réplica de producción (datos anonimizados) | PostgreSQL en cluster |\n| **Datos** | Se actualizan semanalmente | Reales (acceso restringido) |\n| **Uso** | Pruebas de aceptación y performance | Producción (solo lectura para QA) |\n\n**Puntos clave:**\n\n- **STAGING** es un espejo de producción pero con datos **anonimizados** que se refrescan **semanalmente**. Está pensado para pruebas de aceptación (UAT) y de performance, por lo que puedes ejecutar pruebas sin riesgo sobre datos sensibles.\n- **PROD** contiene los **datos reales** con acceso restringido, y para el equipo de QA es de **solo lectura** — no se deben ejecutar pruebas que modifiquen información.\n\nEn resumen: STAGING es el entorno seguro para validar antes de liberar; PROD es el entorno productivo donde QA solo puede consultar.\n\n> Nota: otras fuentes de la KB ([01-estrategia-automatizacion.md](01-estrategia-automatizacion.md) y [03-entornos-datos.md](03-entornos-datos.md)) solo documentan DEV, QA y PROD, sin detallar STAGING. La información completa de STAGING proviene únicamente de `08-entornos-detalle.md`.",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "diferencia entre ambiente STAGING y PROD"
+      },
+      "result": "[1] 08-entornos-detalle.md:\n# Detalle de Entornos - PetClinic\n\n## Ambiente DEV\n- **URL:** http://localhost:8080\n- **Base de datos:** PostgreSQL local (puerto 5432)\n- **Datos:** Se reinician con cada d",
+      "durationMs": 50,
+      "timestamp": "2026-12-03T06:51:58.506Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3405,
+  "startedAt": "2026-12-03T06:51:57.610Z",
+  "finishedAt": "2026-12-03T06:52:01.015Z"
+}

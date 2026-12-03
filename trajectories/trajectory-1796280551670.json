@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280551670",
+  "question": "¿Cuál es la URL del ambiente QA?",
+  "finalAnswer": "La URL del ambiente QA es:\n\n**http://qa.petclinic.local**\n\nDetalles adicionales del ambiente QA:\n- **Base de datos:** PostgreSQL compartida\n- **Datos:** Se limpian cada noche a las 2:00 AM\n- **Uso:** Pruebas de integración y regresión\n\n*Fuentes: [1] 03-entornos-datos.md y [3] 08-entornos-detalle.md*\n\nSi necesitas, también puedo darte las URLs de los otros ambientes (DEV, STAGING y PROD).",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "URL del ambiente QA"
+      },
+      "result": "[1] 03-entornos-datos.md:\n# Entornos y Datos de Prueba - PetClinic\n\n## Ambientes de Prueba\n\n### Ambiente DEV\n- URL: http://localhost:8080\n- Base de datos: PostgreSQL local\n- Datos: se reinician con ca",
+      "durationMs": 67,
+      "timestamp": "2026-12-03T06:49:10.280Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 2173,
+  "startedAt": "2026-12-03T06:49:09.497Z",
+  "finishedAt": "2026-12-03T06:49:11.670Z"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "traj-1796280112859",
+  "question": "¿Hay bugs críticos abiertos y cuál es el SLA?",
+  "finalAnswer": "## SLA para bugs críticos\n\nSegún las **Políticas de Calidad de PetClinic** (04-politicas-calidad.md), el SLA de resolución es:\n\n| Severidad | SLA de resolución |\n|---|---|\n| **Crítico** | **4 horas** |\n| Alto | 24 horas |\n| Medio | 3 días |\n| Bajo | 7 días |\n\nEsto se confirma también en el FAQ de QA (05-faq-qa.md) y en las Métricas de Calidad (10-metricas-calidad.md), donde el MTTR objetivo para críticos es **<4 horas**.\n\n**Criterio de severidad \"Crítico\":** el sistema no funciona, pérdida de datos o bloqueo total de usuarios. Además, recuerda que un release **no puede salir** si hay bugs críticos o altos abiertos.\n\n## Sobre los bugs críticos abiertos\n\n**No tengo suficiente información** para decirte cuántos bugs críticos hay abiertos actualmente. La base de conocimiento solo contiene políticas, FAQ y métricas, pero no el estado del backlog de bugs.\n\nPara obtenerlo necesitaría que me indiques:\n- Un **ID de corrida de pruebas** (ej. `run-001`, `ci-123`) para revisar su estado, o\n- Consultar directamente el tablero de Jira (según el FAQ, los bugs se gestionan allí con la etiqueta \"PetClinic\").\n\n¿Quieres que revise alguna corrida de pruebas en particular?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "bugs críticos abiertos y SLA de resolución"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 42,
+      "timestamp": "2026-12-03T06:41:50.272Z"
+    },
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "política de severidad de bugs y tiempos de SLA"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 43,
+      "timestamp": "2026-12-03T06:41:50.315Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3787,
+  "startedAt": "2026-12-03T06:41:49.072Z",
+  "finishedAt": "2026-12-03T06:41:52.859Z"
+}

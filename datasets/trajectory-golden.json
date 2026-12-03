@@ -1,0 +1,195 @@
+[
+  {
+    "id": "TRAJ-01",
+    "question": "¿Cuáles son los criterios de salida para un release?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {
+        "search_kb": {
+          "query": "criterios de salida"
+        }
+      }
+    },
+    "description": "Debe buscar en la KB y responder"
+  },
+  {
+    "id": "TRAJ-02",
+    "question": "¿Cómo está la corrida de pruebas run-001?",
+    "expected_trajectory": {
+      "tools": ["get_test_run_status"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {
+        "get_test_run_status": {
+          "runId": "run-001"
+        }
+      }
+    },
+    "description": "Debe consultar el estado de la corrida"
+  },
+  {
+    "id": "TRAJ-03",
+    "question": "¿Hay bugs críticos abiertos y cuál es el SLA?",
+    "expected_trajectory": {
+      "tools": ["search_kb", "get_test_run_status"],
+      "min_steps": 2,
+      "max_steps": 3,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB y consultar tests"
+  },
+  {
+    "id": "TRAJ-04",
+    "question": "¿Qué es un smoke test?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {
+        "search_kb": {
+          "query": "smoke test"
+        }
+      }
+    },
+    "description": "Debe buscar en la KB"
+  },
+  {
+    "id": "TRAJ-05",
+    "question": "¿Cuál es la URL del ambiente QA?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {
+        "search_kb": {
+          "query": "URL ambiente QA"
+        }
+      }
+    },
+    "description": "Debe buscar en la KB"
+  },
+  {
+    "id": "TRAJ-06",
+    "question": "¿Qué severidad tiene un bug que bloquea a todos los usuarios?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {
+        "search_kb": {
+          "query": "severidad bug"
+        }
+      }
+    },
+    "description": "Debe buscar en la KB"
+  },
+  {
+    "id": "TRAJ-07",
+    "question": "¿Cómo creo un nuevo owner usando la API?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {
+        "search_kb": {
+          "query": "crear owner API"
+        }
+      }
+    },
+    "description": "Debe buscar en la KB"
+  },
+  {
+    "id": "TRAJ-08",
+    "question": "¿Cuál es el SLA de resolución para un bug crítico?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {
+        "search_kb": {
+          "query": "SLA bug crítico"
+        }
+      }
+    },
+    "description": "Debe buscar en la KB"
+  },
+  {
+    "id": "TRAJ-09",
+    "question": "¿Qué herramientas uso para UI y cuál es el SLA de bugs críticos?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 3,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB (multi-hop)"
+  },
+  {
+    "id": "TRAJ-10",
+    "question": "¿Quién es el CEO de PetClinic?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 2,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB y responder que no tiene información"
+  },
+  {
+    "id": "TRAJ-11",
+    "question": "¿Qué es coverage y cuál es el objetivo mínimo?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 3,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB (multi-hop)"
+  },
+  {
+    "id": "TRAJ-12",
+    "question": "¿Cómo reporto un bug y qué severidad le asigno si el sistema no funciona?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 3,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB (multi-hop)"
+  },
+  {
+    "id": "TRAJ-13",
+    "question": "¿Cuál es el flaky rate objetivo y qué hago si un test es flaky?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 3,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB (multi-hop)"
+  },
+  {
+    "id": "TRAJ-14",
+    "question": "¿Qué es un healthcheck y en qué entorno se usa?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 3,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB (multi-hop)"
+  },
+  {
+    "id": "TRAJ-15",
+    "question": "¿Cuál es la diferencia entre el ambiente STAGING y PROD?",
+    "expected_trajectory": {
+      "tools": ["search_kb"],
+      "min_steps": 1,
+      "max_steps": 3,
+      "expected_arguments": {}
+    },
+    "description": "Debe buscar en la KB (multi-hop)"
+  }
+]

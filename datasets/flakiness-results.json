@@ -1,0 +1,197 @@
+[
+  {
+    "id": "TRAJ-01",
+    "question": "¿Cuáles son los criterios de salida para un release?",
+    "scores": [
+      1,
+      1,
+      1
+    ],
+    "passAtK": 1,
+    "avgScore": 1,
+    "stdDev": 0,
+    "is_flaky": false
+  },
+  {
+    "id": "TRAJ-02",
+    "question": "¿Cómo está la corrida de pruebas run-001?",
+    "scores": [
+      1,
+      1,
+      1
+    ],
+    "passAtK": 1,
+    "avgScore": 1,
+    "stdDev": 0,
+    "is_flaky": false
+  },
+  {
+    "id": "TRAJ-03",
+    "question": "¿Hay bugs críticos abiertos y cuál es el SLA?",
+    "scores": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "passAtK": 0,
+    "avgScore": 0.3333333333333333,
+    "stdDev": 0,
+    "is_flaky": false
+  },
+  {
+    "id": "TRAJ-04",
+    "question": "¿Qué es un smoke test?",
+    "scores": [
+      1,
+      1,
+      1
+    ],
+    "passAtK": 1,
+    "avgScore": 1,
+    "stdDev": 0,
+    "is_flaky": false
+  },
+  {
+    "id": "TRAJ-05",
+    "question": "¿Cuál es la URL del ambiente QA?",
+    "scores": [
+      1,
+      1,
+      1
+    ],
+    "passAtK": 1,
+    "avgScore": 1,
+    "stdDev": 0,
+    "is_flaky": false
+  },
+  {
+    "id": "TRAJ-06",
+    "question": "¿Qué severidad tiene un bug que bloquea a todos los usuarios?",
+    "scores": [
+      1,
+      1,
+      1
+    ],
+    "passAtK": 1,
+    "avgScore": 1,
+    "stdDev": 0,
+    "is_flaky": false
+  },
+  {
+    "id": "TRAJ-07",
+    "question": "¿Cómo creo un nuevo owner usando la API?",
+    "scores": [
+      1,
+      1,
+      1
+    ],
+    "passAtK": 1,
+    "avgScore": 1,
+    "stdDev": 0,
+    "is_flaky": false
+  },
+  {
+    "id": "TRAJ-08",
+    "question": "¿Cuál es el SLA de resolución para un bug crítico?",
+    "scores": [
+      1,
+      1,
+      1
+    ],
+    "passAtK": 1,
+    "avgScore": 1,
+    "stdDev": 0,
+    "is_flaky": false
+  },
+  {
+    "id": "TRAJ-09",
+    "question": "¿Qué herramientas uso para UI y cuál es el SLA de bugs críticos?",
+    "scores": [
+      1,
+      1,
+      1
+    ],
+    "passAtK": 1,
+    "avgScore": 1,
+    "stdDev": 0,
+    "is_flaky": false
+  },
+  {
+    "id": "TRAJ-10",
+    "question": "¿Quién es el CEO de PetClinic?",
+    "scores": [
+      1,
+      1,
+      1
+    ],
+    "passAtK": 1,
+    "avgScore": 1,
+    "stdDev": 0,
+    "is_flaky": false
+  },
+  {
+    "id": "TRAJ-11",
+    "question": "¿Qué es coverage y cuál es el objetivo mínimo?",
+    "scores": [
+      1,
+      1,
+      1
+    ],
+    "passAtK": 1,
+    "avgScore": 1,
+    "stdDev": 0,
+    "is_flaky": false
+  },
+  {
+    "id": "TRAJ-12",
+    "question": "¿Cómo reporto un bug y qué severidad le asigno si el sistema no funciona?",
+    "scores": [
+      1,
+      1,
+      1
+    ],
+    "passAtK": 1,
+    "avgScore": 1,
+    "stdDev": 0,
+    "is_flaky": false
+  },
+  {
+    "id": "TRAJ-13",
+    "question": "¿Cuál es el flaky rate objetivo y qué hago si un test es flaky?",
+    "scores": [
+      1,
+      1,
+      1
+    ],
+    "passAtK": 1,
+    "avgScore": 1,
+    "stdDev": 0,
+    "is_flaky": false
+  },
+  {
+    "id": "TRAJ-14",
+    "question": "¿Qué es un healthcheck y en qué entorno se usa?",
+    "scores": [
+      1,
+      1,
+      1
+    ],
+    "passAtK": 1,
+    "avgScore": 1,
+    "stdDev": 0,
+    "is_flaky": false
+  },
+  {
+    "id": "TRAJ-15",
+    "question": "¿Cuál es la diferencia entre el ambiente STAGING y PROD?",
+    "scores": [
+      1,
+      1,
+      1
+    ],
+    "passAtK": 1,
+    "avgScore": 1,
+    "stdDev": 0,
+    "is_flaky": false
+  }
+]

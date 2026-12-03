@@ -1,0 +1,31 @@
+{
+  "id": "traj-1796280573560",
+  "question": "¿Cómo reporto un bug y qué severidad le asigno si el sistema no funciona?",
+  "finalAnswer": "## Cómo reportar un bug\n\nSegún el **FAQ Interno de QA** [1]:\n- Usa el **sistema de tickets de Jira**.\n- Asigna el ticket al **equipo de desarrollo**.\n- Etiquétalo con **\"PetClinic\"**.\n\nAdemás, si el bug proviene de un test que falló en CI, el proceso recomendado es [1]:\n1. Revisar el log de ejecución en GitHub Actions.\n2. Reproducir el fallo localmente con `npm run test:ui`.\n3. Si el fallo es real, crear un bug ticket.\n4. Si es un test flaky, marcarlo con `@flaky` y notificar al equipo.\n\n## Qué severidad asignar si \"el sistema no funciona\"\n\nSegún las **Políticas de Calidad** [2], la severidad **Crítico** aplica cuando:\n- **El sistema no funciona**\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n👉 Por lo tanto, si el sistema no funciona, corresponde **severidad Crítica**, con un **SLA de resolución de 4 horas** [2].\n\n### Referencia rápida de severidades [2]\n| Severidad | Criterio | SLA |\n|-----------|----------|-----|\n| **Crítico** | Sistema no funciona, pérdida de datos, bloqueo total | 4 horas |\n| **Alto** | Funcionalidad principal afectada, sin workaround | 24 horas |\n| **Medio** | Funcionalidad secundaria afectada, con workaround | 3 días |\n| **Bajo** | Problemas cosméticos, no afecta funcionalidad | 7 días |\n\n---\n\n¿Quieres que **cree el ticket de bug** por ti? Si es así, indícame:\n- Un **título** descriptivo del problema\n- Una **descripción** detallada (qué falla, cómo reproducirlo, entorno)\n- La **severidad** (por lo que describes, sería `critical`)\n\nTe pediré confirmación antes de crearlo.",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "cómo reportar un bug proceso"
+      },
+      "result": "[1] 05-faq-qa.md:\n# FAQ Interno de QA - PetClinic\n\n## ¿Cómo reporto un bug?\nUsa el sistema de tickets de Jira. Asigna el ticket al equipo de desarrollo y etiqueta con \"PetClinic\".\n\n## ¿Qué hago si un ",
+      "durationMs": 42,
+      "timestamp": "2026-12-03T06:49:30.528Z"
+    },
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "criterios de severidad de bugs critical high medium low"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 22,
+      "timestamp": "2026-12-03T06:49:30.550Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 4196,
+  "startedAt": "2026-12-03T06:49:29.364Z",
+  "finishedAt": "2026-12-03T06:49:33.560Z"
+}

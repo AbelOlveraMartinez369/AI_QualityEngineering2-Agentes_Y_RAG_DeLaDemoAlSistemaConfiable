@@ -1,0 +1,21 @@
+{
+  "id": "traj-1796280140098",
+  "question": "¿Qué severidad tiene un bug que bloquea a todos los usuarios?",
+  "finalAnswer": "Según las **Políticas de Calidad de PetClinic** ([04-politicas-calidad.md]), un bug que bloquea a todos los usuarios es de severidad **Crítico**.\n\nLos criterios de la categoría Crítico son:\n- El sistema no funciona\n- Pérdida de datos\n- **Bloqueo total de usuarios**\n\nAdemás, esto implica:\n- **SLA de resolución:** 4 horas\n- **Criterio de salida para release:** no puede haber bugs críticos (ni altos) abiertos\n\n¿Quieres que cree un ticket de bug con severidad `critical`? Necesitaría el título y una descripción del problema, y te pediré confirmación antes de crearlo.",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "severidad de bugs criterios critical high medium low bloquea a todos los usuarios"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 38,
+      "timestamp": "2026-12-03T06:42:18.500Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 2864,
+  "startedAt": "2026-12-03T06:42:17.234Z",
+  "finishedAt": "2026-12-03T06:42:20.098Z"
+}

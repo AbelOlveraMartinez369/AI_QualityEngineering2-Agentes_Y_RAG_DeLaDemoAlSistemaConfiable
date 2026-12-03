@@ -1,0 +1,31 @@
+{
+  "id": "traj-1796280783276",
+  "question": "¿Hay bugs críticos abiertos y cuál es el SLA?",
+  "finalAnswer": "## SLA para bugs críticos\n\nSegún las **Políticas de Calidad** ([04-politicas-calidad.md]) y las **Métricas de Calidad** ([10-metricas-calidad.md]):\n\n| Severidad | SLA de resolución |\n|-----------|-------------------|\n| **Crítico** | **4 horas** |\n| Alto | 24 horas |\n| Medio | 3 días |\n| Bajo | 7 días |\n\nUn bug se considera **crítico** cuando: el sistema no funciona, hay pérdida de datos o bloqueo total de usuarios.\n\nAdemás, los **criterios de salida para release** exigen que **no haya bugs críticos ni altos abiertos** ([04-politicas-calidad.md]).\n\n## Sobre bugs críticos abiertos\n\n**No tengo suficiente información** para decirte si hay bugs críticos abiertos actualmente. La base de conocimiento solo contiene las políticas y definiciones, no el estado en vivo de los tickets.\n\nPara saberlo necesitaría:\n- Consultar el sistema de tickets (Jira), o\n- Que me indiques un `runId` de una corrida de pruebas para revisar su estado.\n\n¿Quieres que revise alguna corrida de pruebas en particular, o tienes el listado de bugs abiertos para que lo analicemos?",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "bugs críticos abiertos y SLA de resolución"
+      },
+      "result": "[1] 04-politicas-calidad.md:\n# Políticas de Calidad - PetClinic\n\n## Severidad de Bugs\n\n### Crítico\n- El sistema no funciona\n- Pérdida de datos\n- Bloqueo total de usuarios\n\n### Alto\n- Funcionalidad pri",
+      "durationMs": 68,
+      "timestamp": "2026-12-03T06:53:00.898Z"
+    },
+    {
+      "stepNumber": 1,
+      "toolName": "search_kb",
+      "arguments": {
+        "query": "SLA severidad critical high medium low tiempos de respuesta"
+      },
+      "result": "[1] 10-metricas-calidad.md:\n# Métricas de Calidad - PetClinic\n\n## Métricas de Tests\n\n### Tasa de Pasos (Pass Rate)\nPorcentaje de tests que pasan en una ejecución. Objetivo: >95%.\n\n### Tiempo de Ejecuc",
+      "durationMs": 23,
+      "timestamp": "2026-12-03T06:53:00.921Z"
+    }
+  ],
+  "totalSteps": 1,
+  "totalDurationMs": 3560,
+  "startedAt": "2026-12-03T06:52:59.716Z",
+  "finishedAt": "2026-12-03T06:53:03.276Z"
+}
