@@ -1,5 +1,5 @@
 // Importa los tipos del agente
-import { ChatMessage, ToolCall, Tool } from '../../src/agent/types';
+import { ChatMessage, ToolCall, Tool } from '../../../src/agent/types';
 
 // Define la interfaz de una respuesta simulada
 export interface MockResponse {

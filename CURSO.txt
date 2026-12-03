@@ -5257,3 +5257,27 @@ git status
 Abel, **todo está validado y listo para guardar.** El Módulo 5 tiene 0% de errores demostrados, no prometidos. Cada línea de código tiene su comentario arriba, las 13 pruebas pasaron, TypeScript compila limpio, y Git está en estado limpio.
 
 **Guárdalo en tu archivo maestro.** 🚀
+
+
+
+
+
+
+
+
+
+
+
+
+
+🎯 MÓDULO 6 — Evaluar Trayectorias: el camino del agente
+📋 QUÉ CONSTRUIMOS EN ESTE MÓDULO
+
+✅ Grabador de trayectorias: registra cada paso del agente
+✅ Dataset dorado de 15 escenarios con trayectorias esperadas
+✅ Evaluador de trayectorias: herramienta, argumentos, orden y cantidad de pasos
+✅ CLI `npm run eval:trajectory` con reporte completo
+✅ Análisis de flakiness: repetir N veces y calcular pass@k
+✅ Presupuestos: límites de pasos, tokens y latencia
+✅ Puerta de calidad de trayectoria
+✅ Commit limpio en Git
