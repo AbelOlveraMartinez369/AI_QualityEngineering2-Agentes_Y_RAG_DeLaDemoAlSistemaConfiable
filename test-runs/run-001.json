@@ -1,0 +1,10 @@
+{
+  "runId": "run-001",
+  "status": "passed",
+  "totalTests": 42,
+  "passed": 42,
+  "failed": 0,
+  "skipped": 0,
+  "duration": "8m 23s",
+  "timestamp": "2026-11-29T10:00:00Z"
+}
